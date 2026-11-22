@@ -98,10 +98,10 @@ callout
 
 def Espace topologique
 	On appelle _espace topologique_ toute paire $(X, τ)$ où $X$ est un ensemble et $τ$ un ensemble de sous-ensembles de $X$, appelés _ouverts_ de la _topologie_ $τ$, telle que
-	~ $τ$ contienne $\emptyset$ et $τ$
+	~ $τ$ contienne $\emptyset$ et $X$
 	~ $τ$ est stable par intersections finies
 	~ $τ$ est stable par unions quelconques
-	Un sous-ensemble fermé dans la topologie $τ$ est le complément d’un ouvert.
+	Un sous-ensemble fermé dans la topologie $τ$ est le complémentaire d’un ouvert.
 	as_flashcard
 
 example
@@ -951,6 +951,7 @@ thm
 	Soit $f:\R ⟶ \R$ une fonction Riemann-intégrable (au sens propre, c’est-à-dire que $f$ s’annule en dehors d’un segment borné). Alors, $f$ est Lebesgue-sommable et
 	math
 		∫_{\R}\dd μ_{L}f = \Rint_{\R}\dd x f(x)
+	où $\Rint$ désine l’intégrale au sens de Riemann.
 
 proof
 	Soit $f: \R ⟶ \R$ une fonction Riemann-intégrable. Par définition, il existe pour tout $n ∈ \N^{*}$ deux fonctions en escalier $s_{n}^{-}$ et $s_{n}^{+}$ telles que
@@ -1059,7 +1060,9 @@ def
 	Soit $(X, T, μ)$ un espace mesuré. On définit l’ensemble $\L^{p}(X, μ)$ ($p ∈ \cc{1, +∞}$) des fonctions $f: X ⟶ \R$ mesurables telles que
 	math
 		\norm{f}_{p} < ∞
-	On pose $L^{p}(X, μ) = \L^{p}(X, μ)/\sim$
+	On pose
+	math
+		L^{p}(X, μ) = \L^{p}(X, μ)/\sim
 	Q: Ensembles $\L^{p}(X, μ)$ et $L^{p}(X, μ)$
 		A: Pour $p ∈ \cc{1,+∞}$, on définit l’ensemble $\L^{p}(X, μ)$ des fonctions $f: X → \R$ mesurables telles que
 			math
@@ -1224,7 +1227,7 @@ def Algèbre de Banach
 
 	Dans une algèbre de Banach non-unitaire, on dira d’une suite $(u_{n})_{n ∈ \N}$ qu’elle est une _approximation de l’unité_ si
 	math
-		∀ x ∈ E, \begin{cases}\norm{u_{n}\star x - x} \arrowlim{n\to+∞} 0 \\ \norm{u\star u_{n} - x} \arrowlim{n\to+∞}0\end{cases}
+		∀ x ∈ E, \begin{cases}\norm{u_{n}\star x - x} \arrowlim{n\to+∞} 0 \\ \norm{x\star u_{n} - x} \arrowlim{n\to+∞}0\end{cases}
 	as_flashcard Algèbre de Banach et approximation de l’unité
 
 defprop Algèbre de convolution

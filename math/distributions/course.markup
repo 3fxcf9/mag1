@@ -6,8 +6,8 @@ date 17/11/2026
 La _théorie des distributions_ est une généralisation de l’analyse fonctionnelle dans laquelle les fonctions sont remplacées par une classe d’objets plus généraux appelés _distributions_.
 
 ++Historique :++
-- Vers 1830, le mathématicien anglais Green construit la fonction de Green du Laplacien (qu’on appelle aujourd’hui « solution élémentaire de $Δ$).
-- Dans les années 1860-1870, Heaviside formule des règles de calcul ad-hoc
+- Vers 1830, le mathématicien anglais Green construit la fonction de Green du Laplacien (qu’on appelle aujourd’hui « solution élémentaire de $Δ$ »).
+- Dans les années 1860-1870, Heaviside formule des règles de calcul ad-hoc.
 - En 1920, introduit $δ$, la « fonction » de Dirac.
 - En 1930, Sobolev invente la notion de dérivation faible permettant de dériver des fonctions non dérivables.
 - La même année, Bourbaki construisent l’intégrale de Lebesgue comme une forme linéaire sur l’espace des fonctions.
@@ -43,14 +43,15 @@ def Espace vectoriel topologiqe
 	On appelle _$\K$-espace vectoriel topologique_ tout $(E,+, · , τ)$ tel que
 	- $(E, +, · )$ est un $\K$-espace vectoriel,
 	- $(E, τ)$ est un espace topologique,
-	- $(+, · )$ sont continues pour la topologie $τ$.
+	- $+$ et $·$ sont continues pour la topologie $τ$.
+	as_flashcard
 
 example
 	- Tout $\K$-espace vectoriel normé avec la topologie induite par sa norme est topologiqe, et en particulier les espaces $(\L^{p}(\R), +, · , \norm{·}_{p})$ pour $p ∈ \cc{1,+∞}$.
 	- Les espaces de Fréchet comme l’espace de Schwartz $\S(\R)$ sont des espaces vectoriels topologiques.
 
-def
-	Soit $(E,+, ,.)$ un $\K$-espace vectoriel. On appelle _forme linéaire sur $E$_ toute application linéaire $θ: E ⟶ \K$. L’ensemble $E^{*}$ des formes linéaires sur $E$ est lui-même un $\K$-espace vectoriel, appelé _dual (algébrique)_ de $E$.
+def Dual algébrique et dual topologique
+	Soit $(E,+,.)$ un $\K$-espace vectoriel. On appelle _forme linéaire sur $E$_ toute application linéaire $θ: E ⟶ \K$. L’ensemble $E^{*}$ des formes linéaires sur $E$ est lui-même un $\K$-espace vectoriel, appelé _dual (algébrique)_ de $E$.
 	Si $E$ est un $\K$-espace vectoriel topologique, on définit son _dual topologique_ $E'$ comme le $\K$-espace vectoriel des formes linéaires **continues** sur $E$. Une forme linéaire $θ$ sur $E$ est dans le dual topologique de $E$ si et seulement si $θ$ est continue, i.e. pour toute suite $(e_{n})_{n ∈ \N}$ d’éléments de $E$,
 	math
 		\Big(e_{n} \xrightarrow[n\to+∞]{E} 0\Big) ⟹ \lim_{n\to+∞} θ(e_{n}) = 0
@@ -66,6 +67,7 @@ def Support d’une fonction
 	math
 		\supp f = \R ∖ \bigcup_{\substack{Ω \text{ ouvert de } \R \\ f = 0 \text{ sur } Ω}}Ω
 	Par définition, le support d’une fonction est fermé.
+	as_flashcard
 
 def Fonctions test
 	On définit l’ensemble des _fonctions test_ ou _$\Cont^{∞}(\R)$ à support compact_ :
@@ -74,34 +76,40 @@ def Fonctions test
 			\D(\R) &= \set{f ∈ \Cont^{∞}(\R) \where \supp f \text{ compact}} \\
 			&= \set{f ∈ \Cont^{∞}(\R) \where \supp f \text{ borné}}
 		\end{align*}
+	as_flashcard
 
 example
 	La fonction suivante est une fonction test :
 	math
 		Φ: \applic{\R}{\R}{x}{\begin{cases}\exp \left(\frac{1}{x^{2} - 1}\right) \if x ∈ \oo{-1,1} \\ 0 \else\end{cases}}
-	==GRAPH==
+	fig
+		./figures/graphe_exemple_fonction_test.svg
 	Le caractère $\Cont^{∞}$ de cette fonction se montre par récurrence, en montrant que $∀ n ∈ \N, Φ^{(n)} = Q_{n}Φ(x)$ avec $Q_{n}$ une fonction rationnelle.
 
 Le but de la définition suivante est de garantir à la fois une convergence uniforme des p-ièmes dérivées et d’empêcher un étalement (ou dérive) du support lors d’un passage à la limite.
 
-def
+def Topologie sur l’ensemble des fonctions test
 	On munit $\D(\R)$ de la topologie dans laquelle une suite $(f_{n})_{n ∈ \N}$ de fonctions test converge vers la fonction test $f$ si et seulement si (i) il existe un compact $K ⊂ \R$ tel que
-		math
-			∀ n ∈ \N, \supp(f_{n}) ⊂ K
-	et que (ii) pour tout $n ∈ \N$,
+	math
+		∀ n ∈ \N, \supp(f_{n}) ⊂ K
+	et que (ii) pour tout $p ∈ \N$,
 	math
 		\norm{f_{n}^{(p)} - f^{(p)}}_{∞} \arrowlim{n\to+∞}0
 	On écrit dans ce cas
 	math
 		\testlim_{n \to+∞} f_{n} = f \quad\text{ou}\quad f_{n} \testarrowlim{n\to+∞} f
+	as_flashcard
 
 prop
 	- $(\D(\R), +, · , × )$ est une $\C$-algèbre commutative non-unitaire,
+		Q: Structure algébrique de l’ensemble des fonctions test A: $(\D(\R), +, · , × )$ est une $\C$-algèbre commutative non-unitaire.
 	- $\D(\R)$ est stable par
-		+ translation, dilatation, parité
-		+ dérivation (fonction constante en dehors d’un compact donc de dérivée nulle sur ce domaine)
-		+ multiplication par des fonctions $\Cont^{∞}(\R)$.
+		- translation, dilatation, parité
+		- dérivation (fonction constante en dehors d’un compact donc de dérivée nulle sur ce domaine)
+		- multiplication par des fonctions $\Cont^{∞}(\R)$.
 	- $\D(\R) \subsetneq \S(\R)$ et la topologie de $\D(\R)$ est plus fine que celle héritée de $\S(\R)$. En d’autres termes, la convergence dans $\D(\R)$ implique la convergence dans $\S(\R)$.
+		Q: Comparaison entre $\D(\R)$ et $\S(\R)$.
+			A: $\D(\R) \subsetneq \S(\R)$ et la topologie de $\D(\R)$ est plus fine que celle héritée de $\S(\R)$. En d’autres termes, la convergence dans $\D(\R)$ implique la convergence dans $\S(\R)$.
 
 proof Dernier point
 	Une fonction $f ∈ \D(\R)$ est continue et de support borné, donc bornée. Il en va de même des dérivées de $f$ (stabilité par dérivation) et donc pour tous entiers $m$ et $n$,
@@ -111,11 +119,11 @@ proof Dernier point
 			&= \sup_{x ∈ \supp f ⊂ K} \abs{x^{m} f^{(n)}(x)} \\
 			&⩽ \underbrace{\sup_{x ∈ K} \abs{x^{m}}}_{<∞} \underbrace{\norm{f^{(n)}}_{∞}}_{< ∞} < ∞
 		\end{align*}
-	donc $f ∈ \S(\R)$. Comme la fonction de Schwartz $x ⟼  e^{-x^{2}}$ n’est pas une fonction tSt, on a bien $\D(\R) \subsetneq \S(\R)$.
+	donc $f ∈ \S(\R)$. Comme la fonction de Schwartz $x ⟼  e^{-x^{2}}$ n’est pas une fonction test, on a bien $\D(\R) \subsetneq \S(\R)$.
 	Soit $(f_{p})_{p ∈ \N}$ une suite de fonctions test convergeant au sens de $\D(\R)$ vers la fonction nulle. On a alors par définition
 	math
 		∀ n ∈ \N, \norm{f_{p}^{n}}_{∞} \arrowlim{n\to+∞} 0
-	et l’existence d’un compact $K ⊂ \R$ contenant les supports de toutes les fonctions $f_{p}$. Par conséqent, pour tous $m,n ∈ \N$ et $p ∈ \N$,
+	et l’existence d’un compact $K ⊂ \R$ contenant les supports de toutes les fonctions $f_{p}$. Par conséquent, pour tous $m,n ∈ \N$ et $p ∈ \N$,
 	math
 		\begin{align*}
 			\norm{f_{p}}_{m,n} &= \sup_{x ∈ \R}\abs{x^{m} f_{p}^{(n)}(x)} \\
@@ -132,9 +140,11 @@ def Espace des distributions
 	On appelle _espace des distributions_  le dual topologique $\D'(\R)$ de $\D(\R)$. On notera, pour tout $T ∈ \D'(\R)$ et toute fonction test $f$
 	math
 		T(f) = \scalar{T}{f}
+	as_flashcard
 
 def Fonction localement sommable
 	On dira qu’une fonction mesurable $f: \R ⟶ \C$ (ou $f: \R ⟶ \R$) est localement sommable si pour tout compact $K ⊂ \R$, la fonction $f\1_{\K}$ est Lebesgue-sommable sur $\R$. On note $\Lloc^{1}(\R)$ l’ensemble de ces fonctions et $L^{1}_{\text{loc}} (\R) = \Lloc^{1}(\R) / \sim$.
+	as_flashcard
 
 prop
 	L’application
@@ -154,7 +164,7 @@ proof
 			\end{align*}
 		car $f\1_{\supp g} ∈ \L^{1}(\R)$ et que $g ∈ \D(\R)$ est bornée.
 	- $i(f)$ est bien une forme – ses valeuurs sont les intégrales de fonctions sommables.
-	- $i(f)$ est ébidemment linéaire; c’est donc une forme linéaire les intégrales de fonctions sommables.
+	- $i(f)$ est évidemment linéaire; c’est donc une forme linéaire les intégrales de fonctions sommables.
 	- Soit $(g_{p})_{p ∈ \N}$ une suite de fonctions test qui converge, au sens de $\D(\R)$, vers la fonction nulle. Par définition, pour tout $n ∈ \N$, $\norm{g_{p}^{(n)}}_{∞} \arrowlim{p\to+∞}0$ et il existe un compact $K ⊂ \R$ contenant le support de toutes les fonctions $g_{p}$. Mais alors, pour tout $p ∈ \N$, on a
 		math
 			\begin{align*}
@@ -166,7 +176,7 @@ proof
 		$i(f)$ est donc bien continue.
 	- $i$ est clairement un morphisme linéaire.
 	- Soit $f ∈ \Lloc^{1}(\R)$ telle que $i(f) = 0$. Soit $g$ une fonction test (et donc Lebesgue-sommable) d’intégrale $1$ sur $\R$. La suite $\big(g_{n} = n ξ_{n}(g)\big)_{n ∈ \N}$ est une approximation de l’unité de $(\L^{1}(\R), +, · , \conv, \norm{\cdot}_{1})$.
-	- Soit $K ⊂ \R$ un compact. Soit $h_{K}$ une fonction test constante égale à 1 sur $K$. On peut vérifier que $h_{K}$ existe. Alors, $fh_{K}$ est Lebesgue-sommable et donc,
+		Soit $K ⊂ \R$ un compact. Soit $h_{K}$ une fonction test constante égale à 1 sur $K$. On peut vérifier que $h_{K}$ existe. Alors, $fh_{K}$ est Lebesgue-sommable et donc,
 		math
 			\norm{g_{n} \conv fh_{K} - f h_{K}}_{1} \arrowlim{n\to+∞}0
 		Or, pour $n ∈ \N$,
@@ -179,7 +189,7 @@ proof
 		math
 			\begin{align*}
 				g_{n} \conv fh_{K}(x) &= ∫_{\R}\dd y g_{n}(x-y)f(y)h_{K}(y) \\
-				&= \scalar{i(f)}{h_{K} τ_{-x} \circ P(y_{n})} \\
+				&= \scalar{i(f)}{h_{K} τ_{-x} \circ P(g_{n})} \\
 				&= 0
 			\end{align*}
 		Finalement,
@@ -187,4 +197,219 @@ proof
 			∫_{\R}\dd μ_{L}\abs{fh_{K}} = \norm{f h_{K}}_{1} = 0
 		d’où $f = 0$ $μ_{L}$-presque partout sur $K$ pour tout compact $K$, soit $f = 0$ $μ_{L}$-presque partout sur $\R$.
 
+def
+	L’injection linéaire $i: L^{1}_{\text{loc}}(\R) \hookrightarrow \D'(\R)$ de la proposition précédente permet de distinguer les distributions
+	- dans $i \big(L^{1}_{\text{loc}}(\R)\big)$ qu’on appellera _distributions régulières_,
+	- dans $\D'(\R) ∖ i \big(L^{1}_{\text{loc}}(\R)\big)$ qu’on appellera _distributions singulières_.
+
+Q: Distributions régulières et singulières
+	A: Soit l’application $i: \LLloc^{1} ⟶ \D'(\R)$ définie définie en posant pour $f ∈ L^{1}_{\text{loc}}(\R)$ et $g ∈ \D(\R)$
+		math
+			\scalar{i(f)}{g} = ∫_{\R}\dd μ_{L} fg
+		C’est une injection linéaire et elle permet de distinguer
+		- les _distributions régulières_ $i \big(L^{1}_{\text{loc}}(\R)\big)$,
+		- des _distributions singulières_ $\D'(\R) ∖ i \big(L^{1}_{\text{loc}}(\R)\big)$.
+		On notera souvent $[f]$ la distribution régulière $i(f)$ associée à $f ∈ \LLloc^{1}$.
+
+
+rem
+	- On notera souvent $[f]$ la distribution régulière $i(f)$ associée à $f ∈ \LLloc^{1}$.
+	- Quelque soit $p ∈ \cc{1,+∞}$, on a $\LLloc^{p}(\R) \subsetneq \LLloc^{1}(\R)$.
+	- $\D(\R) \subsetneq S(\R) \subsetneq \L^{1}(\R)$ en en fait,
+		math
+			∀ p ∈ \cc{1,+∞}, \D(\R) \subsetneq S(\R) \subsetneq \L^{p}(\R)
+		(cf. section sur les distributions tempérées).
+		fig
+			./figures/inclusions.svg
+
+### Support des distributions
+
+def Support essentiel d’une fonction
+	Soit $(\R, B_{\R}, μ_{L})$ l’espace mesuré de Borel et soit $f: \R ⟶ \bar{\R}$. On définit le _support essentiel de $f$_ comme le fermé
+	math
+		\esssupp f = \R ∖ \bigcup_{\substack{Ω \text{ ouvert de } \R \\ f=0 \; μ_{L}-\pp Ω}} Ω
+	as_flashcard
+
+def Support d’une distribution
+	On dira qu’une distribution $T ∈ \D'(\R)$ est nulle sur un ouvert $Ω$ de $\R$ si
+	math
+		∀ f ∈ \D(\R), \;\supp f ⊂ Ω ⟹ \scalar{T}{f} = 0
+	On définit alors le _support de $T$_ :
+	math
+		\supp T = \R ∖ \bigcup_{\substack{Ω \text{ ouvert de } \R \\ T \text{ nulle sur } Ω}} Ω
+	as_flashcard
+
+prop
+	Si $f ∈ \LLloc^{1}(\R)$,
+	math
+		\esssupp f = \supp \big([f]\big)
+	as_flashcard Support d’une distribution régulière en fonction du support de sa fonction localement sommable sous-jacente.
+
+proof
+	Soit $f ∈ \Lloc^{1}(\R)$.
+	- Soit $x \notin \esssupp f$. Il existe alors un ouvert $Ω$ de $\R$ contenant $x$ et sur lequel $f=0$ $μ_{L}$-presque partout. Alors, pour toute fonction test $g$ dont le support est inclus dans $Ω$, on aura $fg = 0$ $μ_{L}$-presque partout sur $\R$ et donc
+		math
+			\scalar{[f]}{g} = ∫_{\R}\dd μ_{L} fg = 0
+		Ainsi $[f]$ est nulle sur $Ω$ et donc $x \notin \supp \big([f]\big)$.
+	- Si $x \notin \supp \big([f]\big)$, il existe un ouvert $Ω$ de $\R$ contenant $x$ et tel sur lequel $[f]$ est nulle, i.e. $\scalar{[f]}{g} = ∫_{\R}\dd μ_{L} fg = 0$ pour toute fonction test $g$ dont le support est inclus dans $Ω$. Les mêmes arguments que ceux employés dans la preuve de l’injectivité de $i$ montrent que $f=0$ $μ_{L}$-presque partout sur $Ω$ et donc que $x\notin \esssupp f$.
+
+rem
+	Le support d’une distribution régulière est le support essentiel de sa fonction localement sommable sous-jacente.
+
+defprop
+	Soit $a ∈ \R$. On définit la _distribution de Dirac centrée en $a$_, notée $δ_{a}$, en posant
+	math
+		∀ f ∈ \D(\R), \scalar{δ_{a}}{f} = f(a)
+	On a de plus
+	~ $\supp δ_{a} = \set{a}$
+	~ $δ_{a}$ est une distribution singulière.
+
+proof
+	Soit $a ∈ \R$.
+	- $δ_{a}$ est clairement une forme linéaire, et si une suite $(f_{n})$ de fonctions test converge – au sens de $\D(\R)$ – vers la fonction nulle, alors cette suite converge simplement vers la fonction nulle ce qui suffit à garantir la continuité de $δ_{a}$ d’après la définition.
+	- ~ Si $f$ est une fonction test dont le support est inclus dans $\R ∖ \{a\}$, on a $f(a) = 0$. $δ_{a}$ est donc nulle sur $\R ∖ \{a\}$. De plus, il existe clairement une fonction test $φ$ telle que $\scalar{δ_{a}}{φ} \ne 0$ (voir la fonction $Φ$ de l’exemple de la section I.B).
+		~ Par l’absurde. Supposons qu’il existe $f ∈ \Lloc^{1}(\R)$ telle que $δ_{a} = [f]$. Alors d’aprèé la propriété précédente,
+			math
+				\{a\} = \supp δ_{a} = \esssupp f
+			Mais dans ce cas, $f$ est nulle $μ_{L}$-presque partout sur $\R ∖ \{a\}$, donc $μ_{L}$-presque partout sur $\R$. On a donc $δ_{a} = [0]$ ce qui est faux.
+
+rem
+	- On trouve dans de nombreux ouvrages l’écriture
+		math
+			∫_{\R}\dd x,d(x)f(x) = f(0)
+		ce qui n’a aucun sens : les distributions singulières sont précisément celles qui ne peuvent pas être vues comme des fonctions sur $\R$.
+	- La densité de charge correspondant à une charge ponctuelle $q$ placée en $\vec{0}$ est
+		math
+			ρ = q δ_{\vec{0}}
+		dans l’espace des distributions.
+
+def Ensemble des distributions à support compact
+	On note $\E'(\R)$ l’_espace des distributions à support compact_, soit
+	math
+		\begin{align*}
+			\E'(\R) &= \set{T ∈ \D'(\R) \where \supp T \text{ compact}} \\
+			&= \set {T ∈ \D'(\R) \where \supp T \text{ borné}}
+		\end{align*}
+	(d’après Heine-Borel, car le support de $T$ est fermé).
+	as_flashcard
+
+example
+	- $δ_{a} ∈ \E'(\R)$ pour tout réel $a$.
+	- On munit $\Cont^{∞}(\R)$ de la topologie induite par les somi-normes $\big(\norm{\cdot}_{p,n}\big)_{p,n ∈ \N}$ définies en posant, pour $f ∈ \Cont^{∞}(\R)$,
+		math
+			\norm{f}_{p,n} = \sup_{x ∈ \oo{-n,n}} \abs{f^{(p)}(x)}
+		Alors, $\D(\R) ⊂ \Cont^{∞}(\R)$ et on montre que pour toute suite $(f_{n})_{n ∈ \N}$ de fonctions test,
+		math
+			f_{n} \xrightarrow[n\to+∞]{\D(\R)} 0 \quad ⟹ \quad f_{n} \xrightarrow[n\to+∞]{\Cont^{∞}(\R)} 0
+
+thm
+	$\E'(\R)$ est $\Cont^{∞}(\R)'$ sont isomorphes.
+
+proof
+	- Soit $T ∈ \E'(\R)$. Soit $θ$ une fonction test constante égale à $1$ sur un compact $K$ de $\R$ contenant le support de $T$. On définit alors $\bar{T}: \Cont^{∞}(\R) ⟶ \K$ en posant pour toute fonction $f ∈ \Cont^{∞}(\R)$
+		math
+			\scalar{\bar{T}}{f} = \scalar{T}{\underbrace{θf}_{∈ \D(\R)}}
+		Alors $\bar{T} ∈ \Cont^{∞}(\R)'$.
+		Si on avait choisi une autre fonction test $\tilde θ$ au lieu de $θ$, on aurait obtenu $\tilde T$ au lieu de $\bar{T}$. Or, par hypothèse,
+		math
+			\supp (θ - \tilde θ) ∩ \supp T = \emptyset
+		donc pour toute fonction $f ∈ \Cont^{∞}(\R)$,
+		math
+			\scalar{\bar{T}}{f} - \scalar{\tilde T}{f} = \scalar{T}{θf} - \scalar{T}{\tilde θf} = \scalar{T}{(θ - \tilde θ)f} = 0
+		car $\supp \big((θ - \tilde θ) f\big) ⊂ \supp(θ - \tilde θ)$. De plus, $\bar{T}$ coïncide avec $T$ sur $\D(\R) ⊂ \Cont^{∞}(\R)$. En effet, $\supp \big((1-θ)\big) ∩ \supp T = \emptyset$ et donc pour toute fonction test $f$, $\scalar{T}{(1-θ)f} = 0$ car $\supp \big((1-θ)f\big) ⊂ \supp \big((1-θ)\big)$. Par conséquent, pour toute fonction test $f$, on a
+		math
+			\begin{align*}
+				\scalar{\bar{T}}{f} &= \scalar{T}{θf} \\
+				&= \scalar{T}{θf} + \scalar{T}{(1-θ)f} \\
+				&= \scalar{T}{f}
+			\end{align*}
+		et donc $\bar{T}_{|\D(\R)} = T$.
+	- Réciproquement, si $T ∈ \Cont^{∞}(\R)$, on a $T_{|\D(\R)} ∈ \D'(\R)$. En effet, pour toute fonction test (et donc continue) $f$,
+		math
+			\scalar{T_{|\D(\R)}}{f} = \scalar{T}{f}
+		et $T_{|\D(\R)}$ est bien une forme linéaire sur $\D(\R)$.
+		Si $(f_{n})_{n ∈ \N}$ est une suite de fonctions test convergeant au sens de $\D(\R)$ vers la fonction nulle, alors elle converge aussi vers cette fonction au sens de $\Cont^{∞}(\R)$ si bien que
+		math
+			∀ n ∈ \N, \scalar{T_{|\D(\R)}}{f_{n}} = \scalar{T}{f_{n}} \arrowlim{n\to+∞}0
+		On a donc $T_{|\D(\R)} ∈ \D'(\R)$.
+		Il reste à montrer que $T_{\D(\R)}$ est à support compact. On le prouve par l’absurde : supposons que cette distribution ait un support non borné. Il existe alors une suite $(φ_{n})_{n ∈ \N}$ de fonctions test telle que pour tout $n ∈ \N$,
+		math
+			\supp φ_{n} ⊂ \R ⊂ \cc{-n,n} \quad\text{et}\quad \scalar{T_{\D(\R)}}{φ_{n}} = 1
+		(quitte à normaliser les $φ_{n}$). Or, d’autre part, on a clairement $φ_{n} \xrightarrow[n\to+∞]{\Cont^{∞}(\R)} 0$ et donc, par continuité de $T$,
+		math
+			\scalar{T_{\D(\R)}}{φ_{n}} = \scalar{T}{φ_{n}} \arrowlim{n\to+∞} 0
+		ce qui est une contradiction.
+
+rem
+	On a
+	fig
+		./figures/inclusions_DEC.svg
+	ce qu’on complètera en
+	fig
+		./figures/inclusions_DSEC.svg
+
+	Q: Diagramme d’inclusions $\D$, $\S$, $\Cont^{∞}$ et leur dual topologique, lien avec $\E'(\R)$
+		A:
+			fig
+				./figures/inclusions_DSEC.svg
+
+## Opérations sur l’ensemble des distributions
+
+### Action des difféomorphismes de $\R$
+
+def Difféomorphisme, action d’un difféomorphisme sur une fonction
+	On appelle _difféomorphisme ($\Cont^{∞}$) de $\R$_ toute bijection $\Cont^{∞}$ de réciproque $\Cont^{∞}$ de $\R$ dans lui-même. L’ensemble des difféomorphismes de $\R$ constitue un groupe, appelé _groupe des difféomorphismes de $\R$_ et noté $\diff \R$.
+	On définit l’action $Δ^{*}(f)$ d’un difféomorphisme $Δ$ sur une fonction $f:\R ⟶ \K$ en posant
+	math
+		∀ x ∈ \R, Δ^{*}(f)(x) = f \big(Δ^{-1}(x)\big)
+	as_flashcard
+
+example
+	- Soit $y$ un réel. On définit le difféomorphisme $Δ$ par
+		math
+			Δ: x ⟼ x + y \quad\text{et }\quad Δ^{-1}: x ⟼ x-y
+		Alors, pour toute fonction $f: \R ⟶  \K$, pour tout $x ∈ \R$,
+		math
+			Δ^{*}(f)(x) = f \big(Δ^{-1}(x)\big) = f(x-y) = τ_{y}(f)
+	- Soit $λ ∈ \R_{+}^{*}$. Posons
+		math
+			Δ: x ⟼ \frac{x}{λ} \quad\text{et}\quad Δ^{-1}: x ⟼ λx
+		Alors,
+		math
+			Δ^{*}(f)(x) = f \big(Δ^{-1}(x)\big) = f(λx) = ξ_{λ}(f)(x)
+	- Soit $Δ: x ⟼ -x$ (et donc $Δ^{-1} = Δ$).
+		math
+			Δ^{*}(f)(x) = f \big(Δ^{-1}(x)\big) = f(-x) = P(f)(x)
+	- Pour tout difféomorphisme $Δ$ et toute fonction $f$ localement sommable sur $\R$, on a $Δ^{*}(f) ∈ \Lloc^{1}(\R)$.
+	- Si on doit étendre l’action $Δ^{*}$ d’un difféomorphisme $Δ$ à toutes les distributions de $\D'(\R)$, il est naturel d’attendre que pour toute fonction $f$ localement sommable sur $\R$,
+		math
+			Δ^{*} \big([f]\big) = \big[Δ^{*}(f)\big]
+		ou de manière équivalente,
+		math
+			\begin{align*}
+				\scalar{Δ^{*} \big([f]\big)}{g} &= \scalar{\big[Δ^{*}(f)\big]}{g} \\
+				&= ∫_{\R}\dd μ_{L}Δ^{*}(f)g \\
+				&= ∫_{\R}\dd x f \big(Δ^{-1}(x)\big)g(x) \\
+				&= ∫_{\R}\dd y \abs{Δ'(y)}f(y)g \big(Δ(y)\big) \\
+				&= ∫_{\R}\dd y f(y) \abs{Δ'(y)} g \big(Δ(y)\big) \\
+				&= \scalar{[f]}{\abs{Δ'}g\circ Δ}
+			\end{align*}
+
+defprop Action d’un difféomorphisme sur une distribution
+	On définit l’action $Δ^{*}(T) ∈ \D'(T)$ d’un difféomorphisme $Δ$ de $\R$ sur une distribution $T$ en posant
+	math
+		∀ g ∈ D(\R), \scalar{Δ^{*}(T)}{g} = \scalar{T}{\abs{Δ'}g\circ Δ}
+	Alors, $\supp \big(Δ^{*}(T)\big) = Δ \big(\supp T\big)$.
+	as_flashcard
+
+proof
+	Soient $T, Δ$ et $g$ de tels objets. $Δ$ étant une bijection $\Cont^{∞}$, sa dérivée $Δ'$ est $\Cont^{∞}$ et de signe défini, si bien que $\abs{Δ'} ∈ \Cont^{∞}(\R)$. D’autre part, $g\circ Δ ∈ \Cont^{∞}(\R)$ avec $\supp(g\circ Δ) = Δ^{-1}(\supp g)$ compact. Ainsi, $\abs{Δ'}g\circ Δ$ est une fonction test et $Δ^{*}(T)$ telle que définie est bien une forme linéaire.
+	Soit $(g_{n})_{n ∈ \N}$ une suite de fonctions test convergeant – au sens de $\D(\R)$ – vers la fonction nulle. Alors il en est de même pour $\abs{Δ'}g_{n}\circ Δ$, en effet, il existe un compact $K$ de $\R$ contenant le support de tous les $g_{n}$, et par conséquent,
+	math
+		∀ n ∈ \N, \supp \big(g_{n} \circ Δ\big) = Δ^{-1} \big(\supp g_{n}\big) ⊂ Δ^{-1}(K)
+	si bien que $∀ n ∈ \N, \supp \big(\abs{Δ'} (g_{n}\circ Δ)\big) ⊂ Δ^{-1}(K)$.
+	D’autre part, comme $Δ$ et $g$ sont $\Cont^{∞}$, les dérivées successives de $Δ$ sont bornées, donc $\abs{\left(\abs{Δ'}(g_{n}\circ Δ)\right)^{(p)}}$ est majorée par une combinaison linéaire de termes de la forme
+	math
+		\sup_{Δ^{-1}(\K)} \abs{Δ^{(r_{1})} ⋯ Δ^{(r_{m})}g_{n}^{(s)}\circ Δ} ⩽ c_{r_{1}, …, r_{m}} \norm{g_{n}^{(s)}}_{∞} \arrowlim{} 0
+	avec $r_{1}, …, r_{n}, s$ des entiers. Finalement, $\abs{Δ'}g_{n} \circ Δ \xrightarrow[n\to+∞]{\D(\R)} 0$ et la continuité de $Δ^{*}(T)$ découle de celle de $T$.
 

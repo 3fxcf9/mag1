@@ -404,7 +404,7 @@ proof
 				\norm{\F(f)}_{m,n} &= \norm{k ⟼ k^{m}\F(f)^{(n)}(k)}_{∞}\\
 				&= \norm{(k ⟼ k^{m})\F(f)^{(n)}}_{∞} \\
 				&= \norm{(k ⟼ k^{m})\F \big(x ⟼  x^{n}f(x)\big)}_{∞}\\
-				&= \norm{\F \big((x ⟼ x^{m})f\big)^{(m)}}_{∞}
+				&= \norm{\F \Big(\big(x ⟼ x^{n}f(x)\big)^{(m)}\Big)}_{∞}
 			\end{align*}
 		D’après la loi de Leibniz et l’inégalité triangulaire pour $\norm{·}_{∞}$, on peut majorer $\norm{\F(f)}_{m,n}$ par une combinaison linéaire de termes de la forme
 		math
@@ -441,6 +441,7 @@ prop
 	et
 	math
 		\Fi(f\conv g) = \sqrt{2 π}\Fi(f) \Fi(g)
+	as_flashcard Transformation de Fourier et convolution
 
 proof
 	Soient $f$ et $g$ deux fonctions Lebesgue-sommables. Le produit de convolution $f\conv g$ est Lebesgue-sommable donc les deux membres des égalités ont un sens. Considérons, pour $k ∈ \R$, la fonction
@@ -471,7 +472,9 @@ rem
 			s(t) = (H \conv e)(t)
 
 cor
-	L’algèbre de Banach $(\R^{1}(\R), +, · , \conv, \norm{·}_{1})$ n’est pas unitaire.
+	L’algèbre de Banach $(\L^{1}(\R), +, · , \conv, \norm{·}_{1})$ n’est pas unitaire.
+	Q: L’algèbre de Banach $(\L^{1}(\R), +, · , \conv, \norm{\cdot}_{1})$ est-elle unitaire ?
+		A: Non. Si il existait une unité, sa transformée de Fourier serait constante ce qui contredit le lemme de Riemann-Lebesgue.
 
 proof
 	_Par l’absurde._ Supposons qu’il existe $u ∈ \L^{1}(\R)$ tel que
@@ -492,6 +495,7 @@ prop
 	~ $\F(f\conv g) = \sqrt{2 π}\F(f)\F(g)$
 	~ $f\conv g ∈ \S(\R)$
 	~ $\F(fg) = \frac{\F(f) \conv \F(g)}{\sqrt{2 π}}$
+	as_flashcard Transformation de Fourier et convolution sur $\S(\R)$
 
 proof
 	~ Comme $\S(\R) ⊂ \L^{1}(\R)$, ce point découle de la proprosition précédente.

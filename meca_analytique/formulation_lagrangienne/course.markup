@@ -65,7 +65,7 @@ Q: Équations de Lagrange (sans Lagrangien)
 		la force généralisée.
 
 Q: Équations d’Euler-Lagrange avec Lagrangien
-	A: Pour $α = 1, …, n$ indice des coordonnées généraliséS,
+	A: Pour $α = 1, …, n$ indice des coordonnées généralisées,
 		math
 			\dv{}{t} \left(\pdv{\Lagr}{\dq_{α}}\right) - \pdv{\Lagr}{q_{α}} = Q_{α}'
 		Avec
@@ -236,5 +236,4 @@ Q: Invariance de jauge du Lagrangien
 		conduit aux mêmes équations du mouvement que $\Lagr$. En effet,
 		math
 			S'[q_{α}] = ∫_{t_{1}}^{t_{2}}\dd t \Lagr' = S[q_{α}] + ∫_{t_{1}}^{t_{2}}\dd t \dv{}{t}χ(q_{α}, t) = S[q_{α}] + χ(q_{α}(t_{2}), t_{2}) - χ(q_{α}(t_{1}), t_{1})
-		or $δq_{α}(t_{i})$ aux bords, si bien qu’aux bords, $δχ(q_{α}(t_{i})) = χ(q_{α}(t_{i}) + δ q_{α}(t_{i}), t_{i}) - χ(q_{α}(t_{i}), t_{i}) = 0$ d’où $δS' = δ S$.
-
+		or $δq_{α}(t_{i})=0$ aux bords ($i=1,2$), si bien qu’aux bords, $δχ(q_{α}(t_{i})) = χ(q_{α}(t_{i}) + δ q_{α}(t_{i}), t_{i}) - χ(q_{α}(t_{i}), t_{i}) = 0$ d’où $δS' = δ S$.

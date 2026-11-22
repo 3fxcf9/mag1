@@ -1,0 +1,141 @@
+../../common/course.lib.markup
+
+title Formulation Hamiltonienne
+date 19/11/2026
+
+show_flashcards
+
+## Formalisme hamiltonien
+
+Q: Transformée de Legendre
+	A: Étant donné $p(x) = ϕ'(x)$ inversible en $x(p) = (ϕ')^{-1}(p)$, on cherche la fonction $ψ(p)$ qui satisfait $x(p) = ψ'(p)$.
+		math
+			\begin{align*}
+				ϕ'(x(p)) = p &⟺ ϕ'(x(p))x'(p) = ≈ '(p) \\
+				&⟺ \dv{}{p}\big(ϕ(x(p))\big) = \dv{}{p}\big(≈ (p)\big) - x(p) \\
+				&⟺ x(p) = \dv{}{p}\big(-ϕ(x(p)) + p x(p)\big)
+			\end{align*}
+		si bien que
+		math
+			ψ(p) = p x(p) - ϕ(x(p))
+		convient.
+		fig
+			./figures/transformation_legendre.png
+		- Par exemple en thermodynamique, $H(S,P) = U+PV$ est la transformée de legendre de $U(S,V)$ (convention $p = -P$, v. différentielles de $U$ et $H$).
+		- Si on représente $ϕ(x)$ par la tengente au graphe de $ϕ$ au point $x$, sa pente est $p$ si bien q’en notant son ordonnée à l’origine $-ψ$, on a $ϕ = p x -ψ$.
+			fig
+				./figures/interpretation_graphique_transformation_legendre.png
+
+Q: Transformée de Legendre aux $k$ premières variables d’une fonction $ϕ(x_{1}, …, x_{n})$
+	A: En notant
+		math
+			p_{i}(x_{1}, …, x_{n}) = \pdv{ϕ}{x_{i}}
+		on a
+		math
+			ψ(p_{1}, …, p_{k}, x_{k+1}, …, x_{n}) = ∑_{i=1}^{k}x_{i} p_{i} - ϕ(x_{1}, …, x_{n})
+
+## Équations de Hamilton
+
+Q: Hamiltonien
+	A: Transformation de Legendre sur les variables $\dq_{α}$ du Lagrangien :
+		math
+			H(q_{α}, p_{α}, t) = ∑_{α=1}^{n}p_{α}\dq_{α} - \L(q_{α}, \dq_{α}, t)
+		C’est la même expression que l’énergie lagrangienne mais pas avec les mêmes variables.
+
+Q: Équations de Hamilton
+	A: Ensemble de 2n équations
+		math
+			\begin{align*}
+				\dq_{α} &= + \pdv{H}{p_{α}} \\
+				\dp_{α} &= - \pdv{H}{q_{α}}
+			\end{align*}
+		Elle découlent de la minimisation d’une action écrite sous la forme
+		math
+			S[q_{α}, p_{α}] = ∫_{t_{1}}^{t_{2}}\dd t \left(∑_{α}p_{α}\dq_{α} - H(q_{α}, p_{α}, t)\right)
+		en considérant un jeu de variables indépendantes étendu $(q_{α}, \dq_{α}π_{α}, \dp_{α})$.
+
+## Dynamique hamiltonienne
+
+Q: Système dynamique
+	A: Système décrit par un vecteur réel $\vec{X}(t)$ de dimension $N$ et gouverné par une équation différentielle de la forme
+		math
+			\dot \vec{X} = \vec{F}(\vec{X}, t)
+		Il est dit _autonome_ si $\vec{F}$ ne dépend pas explicitement du temps. On appelle _points fixes_ d’un système autonome les points en lesquels $\dot \vec{X} = 0$.
+		En mécanique hamiltonienne,
+		math
+			\vec{X} = (q_{1}, …, q_{n}, p_{1}, …, p_{n})
+		si bien que l’espace des phases est $(q_{α, p_{α}}).$
+
+Q: Déterminisme d’un système dynamique
+	A: Existence et unicité de la solution pour des conditions initiales donnéès. C’est le cas physiquement si deux trajectoires dans l’espace des phases ne se choisent jamais.
+
+Q: Portrait de phase
+	A: Analyse géométrique des trajectoires typiques possibles dans l’espace des phases.
+
+Q: Théorème de Liouville
+	A: Le volume d’une région de l’espace des phases reste constant lorsqu’on suit cette région dans le temps.
+		fig
+			./figures/theoreme_liouville.png
+
+Q: Théorème dit « du retour » de Poincarré
+	A: Si l’évolution du système (non dissipatif) se fait dans un domaine borné de l’espace des phases, alors toute trajectoire repassera arbitrairement près de sa position initiale si on attend suffisamment longtemps.
+
+### Chochets de Poisson
+
+Q: Crochet de Poisson de deux observables $A(q_{α}, p_{α}, t)$ et $B(q_{α}, p_{α}, t)$ (fonctions différentiables de l’espace des phases)
+	A: Application bilinéaire antisymétrique
+		math
+			\{ A, B\}^{q,p} = ∑_{α}\pdv{A}{q_{α}} \pdv{B}{p_{α}} - \pdv{B}{q_{α}} \pdv{A}{p_{α}}
+
+Q: Relation de Liebniz sur les commutateurs
+	A: math
+		\{A, BC\} = \{A,B\}C + B\{A,C\}
+
+Q: $\{q_{α}, A\}$ A: $\pdv{A}{p_{α}}$
+Q: $\{p_{α}, A\}$ A: $-\pdv{A}{q_{α}}$
+Q: $\{q_{α}, p_{β}\}$ A: $δ_{α, β}$
+
+Q: Équations de Hamilton avec crochets de Poisson
+	A: math
+			\begin{align*}
+				\dq_{α} &= \{q_{α}, H\} \\
+				\dp_{α} &= \{p_{α}, H\}
+			\end{align*}
+		soit
+		math
+			\dot\vec{X} = \{\vec{X}, H\}
+
+Q: Dérivée totale d’une observable avec les chochets de Poisson
+	A:
+		math
+			\dv{A}{t} = \pdv{A}{t} + ∑_{α}\left( \pdv{A}{q_{α}}\dq_{α} + \pdv{A}{p_{α}}\dp_{α}\right) = \pdv{A}{t} + \{A, H\}
+
+### Liouvillien
+
+Q: Liouvillien
+	A: Opérateur différentiel linéaire défini par
+		math
+			\Liouv: \applic{\F}{\F}{A}{\{H, A\}}
+		avec $\F$ l’ensemble des fonctions différentiables sur l’espace des phases.
+
+Q: Équation d’évolution en fonction du Liouvillien
+	A: L’équation d’évolution
+		math
+			\dot A = \{A, H\} = -\Liouv A
+		s’intègre en
+		math
+			A(q_{α}(t), p_{α}(t)) = e^{-t\Liouv} A (q_{α}(0), p_{α}(0))
+		avec
+		math
+			e^{-t\Liouv} = ∑_{n=0}^{+∞}\frac{(-t)^{n}}{n!}\Liouv^{n}
+
+Q: Intégrale première
+	A: Observable $K(q_{α}, p_{α}, t)$ telle que $\dot K = 0$ (constante du mouvement). $H$ en est toujours une pouru un système autonome.
+
+Q: Théorème de Poisson
+	A: Si $K_{1}$ et $K_{2}$ sont deux intégrales premières, alors $\{K_{1}, K_{2}\}$ en est également une.
+
+Q: Système intégrable au sens de Liouville
+	A: Un système à $n$ degrés de liberté est dit intégrable si il possède $n$ intégrales premières en involution, i.e. telles que $\{K_{i}, K_{j}\} = 0$.
+		- Un système à 1 degré de liberté conservatif est toujours intégrable.
+		- Un système à plusieurs degrés de liberté est rarement intégrable.
