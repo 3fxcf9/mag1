@@ -436,6 +436,7 @@ Q: Solutions to the spherical time-independent Schrödinger equation in the case
 					\ell &= 0,1,2…\\
 					m &= -\ell, -\ell+1, ⋯, \ell-1, \ell
 				\end{align*}
+			*Spherical harmonics are orthogonal* (they are eigenfunctions of hermitian operators $L^{2}$ and $L_{z}$) belonging to distinct eigenvalues.
 		- For the radial equation, letting $u(r) = rR(r)$ we get the *radial equation* :
 			math
 				- \frac{\hbar^{2}}{2m}\dvN{u}{r}{2} + \left[V + \frac{\hbar^{2}}{2m} \frac{\ell(\ell+1)}{r^{2}}\right]u = Eu
@@ -449,4 +450,55 @@ Q: Solutions to the spherical time-independent Schrödinger equation in the case
 
 ### The Hydrogen Atom
 
+Q: How to solve the Schrödinger equation for the hydrogen atom ?
+	A: - Write the radial equation letting $κ = \frac{\sqrt{-2m_{e}E}}{\hbar}$, $ρ = κr$ and $ρ_{0} = \frac{m_{e}e^{2}}{2 π ε_{0}\hbar^{2}κ}$.
+		- Study the asymptotic cases ($ρ \to +∞$ and $ρ \to 0$) and "peel of" these parts by writing
+			math
+				u(ρ) = ρ^{\ell+1}e^{-ρ}v(ρ)
+			The radial equation is now
+			math
+				ρ \dvN{v}{ρ}{2} + 2(\ell+1-ρ)\dv{v}{ρ} + [ρ_{0}-2(\ell+1)]v = 0
+		- Assume the solution $v(ρ)$ can be expressed as a power series in $ρ$ and find a recursion formula involving the coefficients $c_{j}$ :
+			math
+				c_{j+1} = \left(\frac{2(j+\ell+1)-ρ_{0}}{(j+1)(j+2\ell + 2)}\right)c_{j}
+		- Find the solution $c_{j} \approx \frac{2^{j}}{j!}c_{0}$ for large $j$ (hence for large $ρ$ as the higher powers dominate). This means
+			math
+				u(ρ) = c_{0}ρ^{\ell+1}e^{ρ}
+			which blows up. Therefore *the series must terminate*.
+		- Given $c_{N-1}\ne 0$ and $c_{N} = 0$, the recursion formula gives, letting $n = N+\ell$,
+			math
+				ρ_{0} = 2(N+\ell) = 2n
+			By definition of $κ$ and $ρ_{0}$,
+			math
+				E = -\frac{\hbar^{2}κ^{2}}{2m} = - \frac{m_{e}e^{4}}{8 π^{2} ε_{0}^{2} \hbar^{2}ρ_{0}^{2}}
+			and using $ρ_{0} = 2n$,
+			math
+				\boxed{E_{n} = - \left[\frac{m_{e}}{2\hbar^{2}} \left(\frac{e^{2}}{4 πε_{0}}\right)^{2}\right]\frac{1}{n^{2}} = E_{1}	n^{2} = -13.6\u{eV}}
+		- Finally, using the definition of $ρ_{0}$,
+			math
+				κ = \left(\frac{m_{e}e^{2}}{4 π ε_{0}\hbar^{2}}\right)\frac{1}{n} = \frac{1}{an}
+			with the *Bohr radius*
+			math
+				a = \frac{4 π ε_{0}\hbar^{2}}{m_{e}e^{2}} = 0_{5}29 · 10^{-10}\u{m}
+
+Q: Fundamental commutation relations for angular momentum
+	A:
+		math
+			[L_{x}, L_{y}] = i\hbar L_{z}
+		math
+			[L_{y}, L_{z}] = i\hbar L_{x}
+		math
+			[L_{z}, L_{x}] = i\hbar L_{y}
+
+Q: Eigenvalues of common eigenfunctions of $L_{z}$ and $L^{2}$
+	A: They are characterized by two numbers $\ell$ and $m$
+		math
+			L^{2}f_{\ell}^{m} = \hbar^{2}\ell(\ell+1)f_{\ell}^{m}
+		math
+			L_{z}f_{\ell}^{m} = \hbar m f_{\ell}^{m}
+		where
+		math
+			\ell = 0, 1/2, 1, 3/2, …
+		math
+			m = -\ell, -\ell+1, …, \ell-1, \ell
 

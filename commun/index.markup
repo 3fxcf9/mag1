@@ -3,3 +3,6 @@
 title Commun
 
 chap constantes
+chap divers
+chap equations_differentielles
+chap analyse_vectorielle

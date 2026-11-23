@@ -3,10 +3,73 @@
 title Équations différentielles
 date 29/09/2026
 
-TODO
+show_flashcards
 
-Q: Solutions de l’équations différentielle
+// Q: Solutions de l’équation différentielle
+	math
+		y' = ay+b
+	avec $a$ une fonction et $b$ une constante.
+	A: Si $A$ est une primitive de $a$ s’annulant en 0,
+		math
+			y(t) = \frac{b}{a}(e^{A(t)}-1)
+
+Q: Méthode du facteur intégrant
+	A: Pour résoudre l’équation
+		math
+			y' = a(t)y + b(t)
+		on cherche un facteur $μ$ permettant de voir $μ(t)(y' - a(t)y)$ comme la dérivée du produit $μ(t)y$. Dans ce cas, si $A$ est une primitive de $a$,
+		math
+			\dv{}{t}(e^{-A(t)}y) = (y' - a(t)y)e^{-A}
+		On multiplie donc l’équation par $e^{-A}$ et on intégre, ce qui donne
+		math
+			e^{-A(t)}y(t) - e^{-A(t_{0})}y(t_{0}) = ∫_{t_{0}}^{t}e^{-A(t')}b(t')\dd t'
+		donc si $A$ s’annule en $t_{0}$, on a $e^{-A(t_{0})}=1$ d’où
+		math
+			y(t) = e^{A(t)} \left(y(t_{0}) + ∫_{t_{0}}^{t}e^{-A(t')}b(t')\dd t'\right)
+
+Q: Solutions de l’équation différentielle
 	math
 		y''(x) = x^{2}y(x)
 	A: math
 			y(x) = A e^{- \frac{x^{2}}{2}} + B e^{\frac{x^{2}}{2}}
+
+### Équations différentielles linéaires homogènes d’ordre 2 à coefficients constants
+
+Q: Solutions *réelles* d’une équation différentielle homogène d’ordre 2 si le discriminant du polynôme caractéristique est *strictement positiv*.
+	A: math
+			\Bigl\{t ⟼ λ e^{r_{1} t}+ μ e^{r_{2} t} \Bigm| λ,μ\in\R\Bigr\}
+		avec $r_{1}$ et $r_{2}$ les deux racines réelles du polynôme caractèristique.
+
+Q: Solutions *réelles* d’une équation différentielle homogène d’ordre 2 si le discriminant du polynôme caractéristique est *nul*.
+	A: math
+			\Bigl\{t ⟼ (λ + μt) e^{r_{0} t} \Bigm| λ,μ\in\R\Bigr\}
+		avec $r_{u}$ l’unique racine réelle du polynôme caractèristique.
+
+Q: Solutions *réelles* d’une équation différentielle homogène d’ordre 2 si le discriminant du polynôme caractéristique est *strictement négatif*.
+	A: math
+			\Bigl\{t ⟼ λ e^{α t}\cos β t+ μ e^{α t}\sin β t \Bigm| λ,μ\in\R\Bigr\}
+		avec $α \pm β$ les deux racines complexes conjuguées du polynôme caractéristique.
+
+Q: Solutions *complexes* d’une équation différentielle homogène d’ordre 2 si le discriminant du polynôme caractéristique est *non nul*.
+	A: math
+			\Bigl\{t ⟼ λ e^{r_{1} t}+ μ e^{r_{2} t} \Bigm| λ,μ\in\R\Bigr\}
+		avec $r_{1}$ et $r_{2}$ les deux racines complexes conjuguées du polynôme caractèristique.
+
+Q: Solutions *complexes* d’une équation différentielle homogène d’ordre 2 si le discriminant du polynôme caractéristique est *nul*.
+	A: math
+			\Bigl\{t ⟼ (λ + μt) e^{r_{0} t} \Bigm| λ,μ\in\R\Bigr\}
+		avec $r_{u}$ l’unique racine du polynôme caractèristique.
+
+### Équations différentielles linéaires homogènes d’ordre $n$ à coefficients constants
+
+Q: Solutions de l’équation différentielle linéaire homogène d’ordre $n$ scalaire à coefficients constants
+	math
+		a_ny^{(n)}+a_{n-1}y^{(n-1)}+\cdots + a_1y' + a_0y=0
+	avec $a_{0}, …, a_{n}$ des complexes, $a_{n}$ étant non nul.
+	A: Si l’équation caractéristique
+		math
+			a_nr^n + a_{n-1}r^{n-1}+\cdots+a_1r+a_0=0
+		a pour racines complexes $α_{1}, …, α_{d}$ de multiplicités respectives $n_{1}, …, n_{d}$, alors les solutions à valeurs complexes $\R$ sont les fonctions du type
+		math
+			x ⟼ \tilde P_1(x)e^{α} + ⋯ + \tilde P_d(x)e^{α}
+		avec $P_1\in\C_{n_1-1}[X], …, P_d\in\C_{n_d-1}[X]$.
