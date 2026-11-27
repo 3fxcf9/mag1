@@ -220,6 +220,7 @@ rem
 			∀ p ∈ \cc{1,+∞}, \D(\R) \subsetneq S(\R) \subsetneq \L^{p}(\R)
 		(cf. section sur les distributions tempérées).
 		fig
+			id fig:inclusions
 			./figures/inclusions.svg
 
 ### Support des distributions
@@ -413,3 +414,212 @@ proof
 		\sup_{Δ^{-1}(\K)} \abs{Δ^{(r_{1})} ⋯ Δ^{(r_{m})}g_{n}^{(s)}\circ Δ} ⩽ c_{r_{1}, …, r_{m}} \norm{g_{n}^{(s)}}_{∞} \arrowlim{} 0
 	avec $r_{1}, …, r_{n}, s$ des entiers. Finalement, $\abs{Δ'}g_{n} \circ Δ \xrightarrow[n\to+∞]{\D(\R)} 0$ et la continuité de $Δ^{*}(T)$ découle de celle de $T$.
 
+example
+	- Reprenons $Δ: x ⟼  x+y$ avec $y ∈ \R$. On avait trouvé $Δ^{*} = τ_{y}$ au sens des fonctions. D’après la définition précédente, pour une distribution $T ∈ \D'(\R)$,
+		math
+			∀ f ∈ \D(\R), \scalar{τ_{y}(T)}{f} = \scalar{T}{τ_{-y}(f)}
+	- De même, si $Δ: x ⟼  x/a$ (et donc $Δ^{-1}: x ⟼ ax$), on a $Δ^{*} = ξ_{a}$ et pour toute distribution $T ∈ \D'(\R)$
+		math
+			∀ f ∈ \D(\R), \scalar{ξ_{a}(T)}{f} = \frac{1}{a}\scalar{T}{ξ_{1/a}(f)}
+	- Finalement, si $Δ: x → -x$ ($Δ^{-1} = Δ$), on a $Δ^{*}=P$ et pour toute distribution $T ∈ \D'(\R)$
+		math
+			∀ f ∈ \D(\R), \scalar{P(t)}{f} = \scalar{T}{P(f)}
+
+rem
+	Les distributions ne dépendant pas directement de la variable réelle, l’action des difféomorphismes est obtenue via l’« action réciproque » sur les fonctions test.
+
+def
+	On dira que $T ∈ \D'(\R)$ est paire (resp. impaire) si $P(T) = T$ (resp. $P(T) = -T$).
+
+example
+	La distribution $δ_{0}$ est paire (cf. TD).
+
+### Produit externe sur $\C^{∞}(\R)$
+
+Le produit d’une fonction localement sommable sur $\R$ et d’une fonction $\Cont^{∞}$ sur $\R$ est toujours localement sommable sur $\R$. Si on envisage d’étendre le prduit externe sur $\Cont^{∞}$ de $\Lloc^{1}(\R)$ à $\D'(\R)$, il est naturel d’exiger que
+math
+	∀ α ∈ \Cont^{∞}(\R), ∀ f ∈ \Lloc^{1}(\R), α[f] = [αf]
+De manière équivalente, pour toute fonction test $g$ :
+math
+	\begin{align*}
+		\scalar{α[f]}{g} &= \scalar{[αf]}{g} \\
+		&= ∫_{\R}\dd μ_{L}α fg \\
+		&= ∫_{\R}\dd μ_{L} f \underbrace{αg}_{∈ \D(\R)} \\
+		&= \scalar{[f]}{α g}
+	\end{align*}
+
+defprop
+	On définit le produit d’une distribution $T ∈ \D'(\R)$ par $α ∈ \Cont^{∞}(\R)$ en posant pour toute fonction test $g$
+	math
+		\scalar{αT}{g} = \scalar{T}{αg}
+
+proof
+	- La fonction $αg$ est une fonction test, donc le produit ainsi construit est bien une forme (clairement linéaire) sur $\D(\R)$.
+	- Soit $(g_{n})_{n ∈ \N}$ une suite de fonctions test convergeant – au sens de la topologie de $\D(\R)$ – vers la fonction nulle, i.e. telle qu’un compact $K ⊂ \R$ contienne les supports des $g_{n}$ et que pour tout $p ∈ \N$, $\norm{g_{n}^{p}}_{∞} \arrowlim{n\to+∞}0$. Alors d’une part, $K$ contient le support des $αg_{n}$ et d’autre part,
+		math
+			∀ n,p ∈ \N, (αg_{n})^{(p)} = ∑_{k=0}^{p}\binom{p}{k}α^{(k)}g_{n}^{(p-k)}
+		d’où, pour $p,n ∈ \N$,
+		math
+			\norm{(αg_{n})^{(p)}}_{∞} ⩽ ∑_{k=0}^{p}\binom{p}{k} \underbrace{\sup_{K} \abs{α^{(k)}}}_{ < ∞} \norm{g_{n}^{(p-k)}}_{∞} \arrowlim{n\to+∞}0
+		si bien que
+		math
+			αg_{n} \xrightarrow[n\to+∞]{\D(\R)} 0
+		La continuité de $αT$ découle alors de celle de $T$.
+
+prop
+	Soient $T$ et $S$ des distribution et $α, β ∈ \Cont^{∞}(\R)$.
+	- Si $f$ est une fonction localement sommable sur $\R$,
+		math
+			α[f] = [αf]
+	- $\supp(αT) ⊂ \supp(α) ∩ \supp(T)$
+	- $(α+β)T = αT + βT$
+	- $α(T+S) = αT + αS$
+	- $(αβ)T = α(βT)$
+
+proof
+	Le premier point découle du premiel calcul de cette sous-section.
+
+rem
+	Si une fonction $α ∈ \Cont^{∞}(\R)$ vérifie $\supp α = \R$, alors pour toute fonction $f ∈ \Lloc^{1}(\R)$, on a
+	math
+		αf = 0 ⟹ f=0 \;μ_{L}-\pp \R
+	Cependant, *cette implication est fausse si $f$ est une distribution*. Par exemple, si $α$ s’annule en $a ∈ \R$, alors $α δ_{a} = α(a)δ_{a} = 0$.
+
+### Dérivation
+
+Si $f$ est une fonction $\Cont^{1}(\R)$ (et donc localement sommable), alors $f' ∈ \Cont^{0}{\R}$ (et toujours localement sommable). Si on souhaite étendre la dérivation de $\Cont^{1}(\R)$ vers $\D'(\R)$, il est naturel de demander
+math
+	∀ f ∈ \Cont^{1}(\R), [f]' = [f']
+Cette condition est équivalente à
+math
+	\begin{align*}
+		\scalar{[f]'}{g} &= \scalar{[f']}{g} \\
+		&= ∫_{\R}\dd μ_{L}f' g \\
+		&= ∫_{\R}\dd μ_{L} \big((fg') - fg'\big) \\
+		&= \underbrace{\Big[fg\Big]_{-∞}^{+∞}}_{= 0} - ∫_{\R}\dd μ_{L} fg' \\
+		&= -\scalar{[f]}{g'}
+	\end{align*}
+
+defprop
+	On définit la dérivée $T' ∈ \D'(\R)$ d’une distribution $T ∈ \D'(\R)$ en posant pour toute fonction test $g$,
+	math
+		\scalar{T'}{g} = - \scalar{et}{g'}
+
+proof
+	La dérivée $g'$ d’une fonction test $g$ est une fonction test, donc $T'$ est une forme (clairement linéaire) sur $\D(\R)$. Soit $(g_{n})_{n ∈ \N}$ une suite de fonctions test convergeant vers la fonction nulle, i.e. telle qu’un compact $K ⊂ \R$ contienne tous les supports des $g_{n}$ et que pour $n ∈ \N$, $\norm{g_{n}^{(p)}}_{∞} \arrowlim{n\to+∞}0$. Alors d’une part, pour tout $n ∈ \N$, $\supp(g_{n}') ⊂ \supp(g_{n}) ⊂ K$ et pour $p ∈ \N$,
+	math
+		\norm{(g_{n}')^{(p)}}_{∞} = \norm{g_{n}^{(p+1)}}_{∞} \arrowlim{n\to+∞} 0
+	si bien que $g_{n}' \xrightarrow[n\to+∞]{\D(\R)} 0$. La continuité de $T'$ découle alors de la continuité de $g ⟼ g'$ sur $\D(\R)$.
+
+rem
+	Toute distribution de $\D'(\R)$ est dérivable, donc infiniment dérivable. On peut donc dériver au sens des distributions des fonction de $\LLloc^{1}(\R)$ qui ne sont pas dérivables (voir le diagramme d’inclusions). Ceci constitue une extension considérable du domaine d’étude des équations aux dérivées partielles.
+		link #fig:inclusions diagramme d’inclusions
+
+prop
+	~ Si $f$ est une fonction de $\Cont^{1}(\R)$,
+		math
+			[f]' = [f']
+	~ Pour toute distribution $T$,
+		math
+			\supp(T') ⊂ \supp(T)
+	~ Si $T$ est une distribution et $α ∈ \Cont^{∞}(\R)$ une fonction,
+		math
+			(αT)' = α^{T} + αT'
+	~ Si $T$ et $S$ sont deux distributions,
+		math
+			(T+S)' = T' + S'
+
+proof
+	~ Voir premier calcul de la sous-section.
+	~ À faire en exercice.
+	~ Voir TD.
+	~ Évident.
+
+prop
+	Soit $a$ un réel et soit $f$ une fonction de classe $\C^{1}$ par morceaux sur $\R ∖ \{a\}$ telle que
+	math
+		\lim_{a^{+}} f - \lim_{a^{-}}f = λ ∈ \C
+	Si on note $f'$ la dérivée par morceaux de $f$, on a
+	math
+		[f]' = [f'] + λδ_{a}
+
+proof
+	Soit $f$ une telle fonction, qui est donc localement sommable sur $\R$ (continue par morceaux) et de dérivée localement sommable sur $\R$. Par définition, pour toutue fonction test $g$,
+	math
+		\begin{align*}
+			\scalar{[f]'}{g} &= -\scalar{[f]}{g'} \\
+			&= - ∫_{\R}\dd μ_{L} fg' \\
+			&= -\left\{∫_{-∞}^{a}\dd xf(x)g'(x) + ∫_{a}^{+∞}\dd x f(x)g'(x)\right\} \\
+			&= -\left\{\Big[f(x)g(x)\Big]_{∞}^{a} - ∫_{-∞}^{a}\dd x f'(x)g(x) + \Big[f(x)g(x)\Big]_{a}^{+∞} - ∫_{a}^{+∞}\dd x f'(x)g(x)\right\} \\
+			&= - \left\{\lim_{a^{-}}fg - \lim_{a}fg - ∫_{\R}\dd μ_{L} f' g\right\} \\
+			&= ∫_{\R}\dd μ_{L} f' g + g(a) \underbrace{\left(\lim_{a^{+}}f - \lim_{a^{-}}f\right)}_{= λ} \\
+			&= \scalar{[f']}{g} + λ \scalar{δ_{a}}{g}
+		\end{align*}
+
+rem
+	- Rétrospectivement, on comprend que $f$ ne soit pas dérivable au sens des fonctions car sa dérivée est une distibution singulière, i.e. précisément pas une fonction.
+	- Dériver au sens des distributions donne un résultat différent de la dérivée fonctionnelle. C’est par exemple le cas avec l’exemple initial, pour lequel voir $Φ$ comme une distribution donne $Δ[Φ] = q δ_{\vec{0}}$. Insister sur le statut fonctionnel d’une fonction peut faire manquer des termes singuliers dans les équations au dérivées partielles.
+
+### Convolution
+
+Soient $f_{1}$ et $f_{2}$ des fonctions sommables sur $\R$. Le produit de convolution $f_{1}\conv f_{2}$ est alors une fonction localement sommable sur $\R$. Si on souhaite étendre ce produit de $\L^{1}(\R)$ vers $\D'(\R)$, il est naturel de demander que
+math
+	∀ f_{1}, f_{2} ∈ \L^{1}(\R), [f_{1}]\conv [f_{2}] = [f_{1}\conv f_{2}]
+Cette condition revient à écire, pour toute fonction test $g$,
+math
+	\begin{align*}
+		\scalar{[f_{1}]\conv [f_{2}]}{g} &= \scalar{[f_{1}\conv f_{2}]}{g} \\
+		&= ∫_{\R}\dd μ_{L} (f_{1} \conv f_{2})g \\
+		&= ∫_{\R}\dd x \left(∫_{\R}\dd y f_{1}(x-y)f_{2}(y)\right)g(x) \\
+	\end{align*}
+Or, $h: (x,y) ⟼ f_{1}(x-y)f_{2}(y)g(x) ∈ \L^{1}(\R^{2})$. En effet, en utilisant Fubini-Tonelli, on obtient
+math
+	\begin{align*}
+		∫_{\R^{2}}\dd x \dd y \abs{h(x,y)} &= ∫_{\R^{2}}\dd x \dd y \abs{f_{1}(x-y)}\abs{f_{2}(y)}\abs{g(x)} \\
+		&⩽ \norm{g}_{∞}∫_{\R^{2}}\dd x \dd y \norm{f_{1}(x-y) f_{2}(y)} \\
+		&=\norm{f_{1}}_{1}\norm{f_{2}}_{1} \norm{g}_{∞} < ∞
+	\end{align*}
+la dernière égalité étant permise par Fubini-Tonelli. D’après le théorème de Fubini,
+math
+	\begin{align*}
+		\scalar{[f_{1}]\conv [f_{2}]}{g} &= ∫_{\R}\dd x ∫_{\R}\dd y f_{1}(x-y)f_{2}(y)g(x) \\
+		&= ∫_{\R}\dd y \left(∫_{\R}\dd x f_{1}(x-y)g(x)\right)f_{2}(y) \\
+		&=∫_{\R}\dd y \left(∫_{\R}\dd t f_{1}(t)g(t+y)\right)f_{2}(y) \\
+		&= ∫_{\R}\dd y f_{2}(y) \scalar{[f_{1}]}{τ_{-y}(g)}
+	\end{align*}
+En reprenant l’avant-dernière ligne de ce calcul, on trouve également
+math
+	\begin{align*}
+		\scalar{[f_{1}]\conv [f_{2}]}{g} &= ∫_{\R} \dd y \left(∫_{\R}\dd t f_{1}(t)g(t+y)\right)f_{2}(y) \\
+		&= ∫_{\R}\dd t f_{1}(t) \left(∫_{\R}\dd y f_{2}(y)g(t+y)\right) \\
+		&= ∫_{\R}\dd t f_{1}(t) \scalar{[f_{2}]}{τ_{-t}(g)}
+	\end{align*}
+On montre aisément, à l’aide des corollaires du théorème de convergence dominée de Lebesgue que les fonctions
+math
+	t ⟼ \scalar{[f_{1}]}{τ_{-y}(g)} \quad\text{et}\quad t ⟼ \scalar{[f_{2}]}{τ_{-t}(g)}
+sont de classe $\Cont^{∞}$ sur $\R$.
+- Si $\supp([f_{1}])$ est compact, alors il existe un compact $K ⊂ \R$ tel que
+	math
+		∀ y ∈ \R ∖ K, \supp([f_{1}]) ∩ \supp(τ_{-y}(g)) = \emptyset
+	et donc $\scalar{[f_{1}]}{τ_{-y}(g)} = 0$. Si de plus, $\supp([f_{2}])$ est compact, alors $t ⟼ \scalar{[f_{2}]}{τ_{-t}(g)}$ est à support compact.
+Ainsi,
+- Si $\supp([f_{1}])$ est compact, alors
+	math
+		\scalar{[f_{1}]\conv [f_{2}]}{g} = \scalar{[f_{2}]}{y ⟼ \scalar{[f_{1}]}{τ_{-y}(g)}}
+- Si $\supp([f_{2}])$ est compact, alors
+	math
+		\scalar{[f_{1}]\conv [f_{2}]}{g} = \scalar{[f_{1}]}{t ⟼ \scalar{[f_{2}]}{τ_{-t}(g)}}
+
+defprop
+	On définit le produit de convolution $T\conv S ∈ \D'(\R)$ d’une distribution $T ∈ \D'(\R)$ avec une distrubution *à support compact* $S ∈ \E'(\R)$ en posant pour toute fonction test $g$
+	math
+		\begin{align*}
+			\scalar{T\conf S}{g} &= \scalar{T}{x ⟼ \scalar{S}{y ⟼ g(x+y)}} \\
+			&= \scalar{T}{x ⟼ \scalar{S}{τ_{-x}(g)}}
+		\end{align*}
+	Alors, $\supp(T\conv S) ⊂ \supp(T) + \supp(S)$.
+
+proof Ébauche de preuve
+	On montre :
+	- que la fonction $x ⟼ \scalar{S}{τ_{-x}(g)}$ est une fonction test $\Cont^{∞}$ sur $\R$
+	- que pour $x ∈ \R ∖ K$ avec $K$ compact, $\supp S ∩ \supp \big(τ_{-x}(g)\big)=\emptyset$
