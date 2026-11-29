@@ -473,7 +473,7 @@ Q: How to solve the Schrödinger equation for the hydrogen atom ?
 				E = -\frac{\hbar^{2}κ^{2}}{2m} = - \frac{m_{e}e^{4}}{8 π^{2} ε_{0}^{2} \hbar^{2}ρ_{0}^{2}}
 			and using $ρ_{0} = 2n$,
 			math
-				\boxed{E_{n} = - \left[\frac{m_{e}}{2\hbar^{2}} \left(\frac{e^{2}}{4 πε_{0}}\right)^{2}\right]\frac{1}{n^{2}} = E_{1}	n^{2} = -13.6\u{eV}}
+				\boxed{E_{n} = - \left[\frac{m_{e}}{2\hbar^{2}} \left(\frac{e^{2}}{4 πε_{0}}\right)^{2}\right]\frac{1}{n^{2}} = E_{1}n^{2} = -13.6\u{eV}}
 		- Finally, using the definition of $ρ_{0}$,
 			math
 				κ = \left(\frac{m_{e}e^{2}}{4 π ε_{0}\hbar^{2}}\right)\frac{1}{n} = \frac{1}{an}
