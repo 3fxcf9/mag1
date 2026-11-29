@@ -433,8 +433,8 @@ Q: Solutions to the spherical time-independent Schrödinger equation in the case
 			with $\ell$ and $m$ integers satisfying
 			math
 				\begin{align*}
-					\ell &= 0,1,2…\\
-					m &= -\ell, -\ell+1, ⋯, \ell-1, \ell
+				\ell &= 0,1,2…\\
+				m &= -\ell, -\ell+1, ⋯, \ell-1, \ell
 				\end{align*}
 			*Spherical harmonics are orthogonal* (they are eigenfunctions of hermitian operators $L^{2}$ and $L_{z}$) belonging to distinct eigenvalues.
 		- For the radial equation, letting $u(r) = rR(r)$ we get the *radial equation* :
