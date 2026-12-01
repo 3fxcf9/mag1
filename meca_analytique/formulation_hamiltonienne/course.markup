@@ -59,8 +59,8 @@ Q: Équations de Hamilton
 Q: Système dynamique
 	A: Système décrit par un vecteur réel $\vec{X}(t)$ de dimension $N$ et gouverné par une équation différentielle de la forme
 		math
-			\dot \vec{X} = \vec{F}(\vec{X}, t)
-		Il est dit _autonome_ si $\vec{F}$ ne dépend pas explicitement du temps. On appelle _points fixes_ d’un système autonome les points en lesquels $\dot \vec{X} = 0$.
+			\dot{\vec{X}} = \vec{F}(\vec{X}, t)
+		Il est dit _autonome_ si $\vec{F}$ ne dépend pas explicitement du temps. On appelle _points fixes_ d’un système autonome les points en lesquels $\dot{\vec{X}} = 0$.
 		En mécanique hamiltonienne,
 		math
 			\vec{X} = (q_{1}, …, q_{n}, p_{1}, …, p_{n})
@@ -103,7 +103,7 @@ Q: Équations de Hamilton avec crochets de Poisson
 			\end{align*}
 		soit
 		math
-			\dot\vec{X} = \{\vec{X}, H\}
+			\dot{\vec{X}} = \{\vec{X}, H\}
 
 Q: Dérivée totale d’une observable avec les chochets de Poisson
 	A:

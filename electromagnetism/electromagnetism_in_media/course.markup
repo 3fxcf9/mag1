@@ -1,0 +1,140 @@
+../../common/course.lib.markup
+
+title Electromagnetism in media
+date 30/11/2026
+
+show_flashcards
+
+## Introduction
+
+Q: How inserting a dielectric between the plates of a capacitor affects the electic field?
+	A: The $\vec{E}$ field is reduced. Capacitance increases.
+
+Q: How inserting an iron core in a coil affects the magnetic field?
+	A: The $\vec{B}$ field is multiplied by $10^{2}$ to $10^{5}$.
+
+Q: What happens at a microscopic scale when a material is subjected to an EM field?
+	A:
+		fig
+			./figures/microscopic_polarization_effect.png
+
+Q: Free/Bound charges and currents
+	A: - *Free*: can move over macroscopic distances: conduction electrons, deposited charges, generator currents. We control them.
+		- *Bound*: stay attached to their atom/molecule: they only shift, deform or orient. Response to a field.
+
+
+## Electric field in media – polarization
+
+Q: How does a conductor reacts when placed in an electric field? Same question for an insulator?
+	A: - a conductor rearranges its surface charges so that $E_{\text{inside}} = \0$ (possible because electrons are mobile).
+		- an insulator cannot completely cancel its internal field (electrons are strongly bound to nuclei).
+
+Q: Polarization field $\P$
+	A: *Dipole moment per unit volume*. Such that
+		math
+			ρ_{\bound} = -\div \P
+		math
+			σ_{\bound} = \P · \n
+		as charges of neighbouring dipoles compensate. A net bound charge remains at surfaces or where $\P$ varies in space.
+		Dimension: $\u{C · m^{-2}}$.
+		fig
+			./figures/polarized_medium.png
+
+Q: Spatial average of a function $F(\r, t)$
+	A: Defined for a function $f(\r')$ of integral 1 over $\R^{3}$ and of significant value over a small volume by
+		math
+			\moy{F(\r)} = ∫_{\R^{3}} f(\r - \r') F(\r')\dd^{3}r'
+
+Q: Spatial average of the charge density fon an assembly of molecules
+	A: math
+			\moy{ρ(\r, t)} = ρ_{\free} - \div \P
+		The macroscopic Maxwell-Gauss equation in the medium ($\div \E = \moy{ρ}/ε_{0}$) can be written
+		math
+			\div \E = \frac{ρ_{\free} - \div \P}{ε_{0}}
+
+Q: Polarization current
+	A:
+		math
+			\j_{P} = \pdv{\P}{t}
+
+Q: Electric displacement field $\D$ (or electric flux density)
+	A: Field created by free charges only, defined by
+		math
+			\D = ε_{0}\E + \P
+
+Q: Linear homogeneous isotropic medium + $\D$ field in such a medium
+	A: Linear relation between $\P$ and $\E$ :
+		math
+			\P = ε_{0}χ\E
+		where $χ$ is called *electric susceptibility*. We thus have
+		math
+			\D = ε_{0}(1+χ)\E = ε_{0}ε_{r}\E = ε\E
+		where $ε_{r}$ is the *relative permittivity* (or dielectric constant) and $ε$ the *absolute permittivity* of the medium.
+
+Q: Homogeneous medium A: $χ$ does not depend on the point considered.
+Q: Linear medium A: $χ$ does not depend on the field $\E$. Generally the case for weak fields.
+Q: Dispersive medim A: $χ$ depends on the frequency.
+
+Q: Work provided by the electric field per unit time to increase the internal volume energy $u_{\text{matter}}$ + integral relation $\D = \0 \to \D = \D_{f}$
+	A:
+		math
+			\pdv{u_{\text{matter}}}{t} = \j_{P} · \E = \pdv{\P}{t}· \E
+		The change in total energy density is therefore
+		math
+			\begin{align*}
+				\dd u_{E} &= \dd u_{\text{field}} + \dd u_{\text{matter}} \\
+				&= \dd \left(\frac{1}{2}ε_{0}E^{2}\right) + \E · \dd \P \\
+				&= \E · \dd \D
+			\end{align*}
+		Integrating from $\D = \0$ to $\D = \D_{f}$, we get
+		math
+			U_{E} = ∫_{\R^{3}}\dd^{3}r ∫_{0}^{\D_{f}} \E · \dd D
+		If the medium is linear, $\D = ε\E$ and then
+		math
+			U_{E} = ⋯ = ∫ \dd^{3}r \frac{1}{2}ε\E^{2}
+
+
+## Magnetic field in media – magnetisation
+
+Q: Magnetisation field $\M$
+	A: *Magnetic moment per unit volume*. Such that
+		math
+			\j_{\bound} = \rot \M
+		math
+			\j_{S, \bound} = \M ∧ \n
+		as current of neighbouring loops compensate. A net bound courrent remains at surfaces or where $\M$ varies in space.
+		fig
+			./figures/magnetised_medium.png
+
+Q: Vector potential created by a magnetization field $\M$
+	A: From the vector potential of a dipole placed at the origin $\A(\r) = \frac{μ_{0}}{4 π}\frac{\m ∧ \r}{r^{3}}$ we deduce
+		math
+			\A(\r) = \frac{μ_{0}}{4 π}∫ \frac{\M(\r') ∧ (\r - \r')}{\abs{\r - \r'}^{3}}\dd^{3}\r
+
+
+
+
+Q: $\H$ field
+	A: Field created by free currents (and time-dependence of $\D$) only :
+		math
+			\H = \frac{\B}{μ_{0}} - \M
+
+Q: Maxwell equations in media
+	A:
+		math
+			\begin{gather*}
+				\div \D = ρ_{\free}\\
+				\div \B = 0\\
+				\rot \E = - ∂_{t}\B\\
+				\rot \H = \j_{\free} + ∂_{t}\D
+			\end{gather*}
+
+## Maxwell’s equations in matter
+
+## Constitutive relations
+
+## Wave propagation in dispersive matter
+
+## Propagation in an anisotropic medium
+
+

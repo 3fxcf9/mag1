@@ -4,4 +4,5 @@ const local_macros = {
   "\\rel": "\\mathcal{R}",
   "\\commu": "[#1, #2]",
   "\\normal": "\\vartriangleleft",
+  "\\Hom": "\\operatorname{Hom}",
 };

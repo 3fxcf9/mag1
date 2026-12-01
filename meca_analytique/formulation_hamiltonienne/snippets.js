@@ -10,6 +10,7 @@ const local_macros = {
   "\\dr": "\\dot{\\r}",
   "\\dq": "\\dot{q}",
   "\\du": "\\dot{u}",
+  "\\dp": "\\dot{p}",
   "\\r": "\\vec{r}",
   "\\v": "\\vec{v}",
   "\\g": "\\vec{g}",
@@ -23,4 +24,5 @@ const local_macros = {
   "\\lxy": "\\left(#1,#2\\right)",
   "\\dxy": "\\mtx{#1 \\\\ #2}",
   "\\eforall": "\\enspace\\forall",
+  "\\Liouv": "\\hat{\\mathcal{L}}",
 };

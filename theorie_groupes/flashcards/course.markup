@@ -93,7 +93,6 @@ Q: Caractérisation des sous-groupes
 	A: Une partie $H$ non vide de $G$ est un sous-groupe de $(G, · )$ si et seulement si
 		- $H$ est stable par $·$
 		- $H$ est stable par prise de l’inverse
-
 		Une caractérisation équivalente est :
 		math
 			∀ h, h' ∈ H, h · h^{-1} ∈ H

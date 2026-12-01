@@ -257,13 +257,14 @@ proof
 rem
 	Le support d’une distribution régulière est le support essentiel de sa fonction localement sommable sous-jacente.
 
-defprop
+defprop Distribution de Dirac
 	Soit $a ∈ \R$. On définit la _distribution de Dirac centrée en $a$_, notée $δ_{a}$, en posant
 	math
 		∀ f ∈ \D(\R), \scalar{δ_{a}}{f} = f(a)
 	On a de plus
 	~ $\supp δ_{a} = \set{a}$
 	~ $δ_{a}$ est une distribution singulière.
+	as_flashcard
 
 proof
 	Soit $a ∈ \R$.
@@ -277,7 +278,7 @@ proof
 rem
 	- On trouve dans de nombreux ouvrages l’écriture
 		math
-			∫_{\R}\dd x,d(x)f(x) = f(0)
+			∫_{\R}\dd x δ(x)f(x) = f(0)
 		ce qui n’a aucun sens : les distributions singulières sont précisément celles qui ne peuvent pas être vues comme des fonctions sur $\R$.
 	- La densité de charge correspondant à une charge ponctuelle $q$ placée en $\vec{0}$ est
 		math
@@ -296,7 +297,7 @@ def Ensemble des distributions à support compact
 
 example
 	- $δ_{a} ∈ \E'(\R)$ pour tout réel $a$.
-	- On munit $\Cont^{∞}(\R)$ de la topologie induite par les somi-normes $\big(\norm{\cdot}_{p,n}\big)_{p,n ∈ \N}$ définies en posant, pour $f ∈ \Cont^{∞}(\R)$,
+	- Munissons $\Cont^{∞}(\R)$ de la topologie induite par les semi-normes $\big(\norm{\cdot}_{p,n}\big)_{p,n ∈ \N}$ définies en posant, pour $f ∈ \Cont^{∞}(\R)$,
 		math
 			\norm{f}_{p,n} = \sup_{x ∈ \oo{-n,n}} \abs{f^{(p)}(x)}
 		Alors, $\D(\R) ⊂ \Cont^{∞}(\R)$ et on montre que pour toute suite $(f_{n})_{n ∈ \N}$ de fonctions test,
@@ -304,7 +305,18 @@ example
 			f_{n} \xrightarrow[n\to+∞]{\D(\R)} 0 \quad ⟹ \quad f_{n} \xrightarrow[n\to+∞]{\Cont^{∞}(\R)} 0
 
 thm
-	$\E'(\R)$ est $\Cont^{∞}(\R)'$ sont isomorphes.
+	$\E'(\R)$ et $\Cont^{∞}(\R)'$ sont isomorphes.
+
+Q: Résultat sur les distributions à support compact et l’ensemble $\Cont^{∞}$
+	A: Munissons $\Cont^{∞}(\R)$ de la topologie induite par les semi-normes $\big(\norm{\cdot}_{p,n}\big)_{p,n ∈ \N}$ définies en posant, pour $f ∈ \Cont^{∞}(\R)$,
+		math
+			\norm{f}_{p,n} = \sup_{x ∈ \oo{-n,n}} \abs{f^{(p)}(x)}
+		Alors, $\D(\R) ⊂ \Cont^{∞}(\R)$ et on montre que pour toute suite $(f_{n})_{n ∈ \N}$ de fonctions test,
+		math
+			f_{n} \xrightarrow[n\to+∞]{\D(\R)} 0 \quad ⟹ \quad f_{n} \xrightarrow[n\to+∞]{\Cont^{∞}(\R)} 0
+		De plus,
+		math
+			\E'(\R) \cong \Cont^{∞}(\R)'
 
 proof
 	- Soit $T ∈ \E'(\R)$. Soit $θ$ une fonction test constante égale à $1$ sur un compact $K$ de $\R$ contenant le support de $T$. On définit alors $\bar{T}: \Cont^{∞}(\R) ⟶ \K$ en posant pour toute fonction $f ∈ \Cont^{∞}(\R)$
@@ -424,6 +436,14 @@ example
 	- Finalement, si $Δ: x → -x$ ($Δ^{-1} = Δ$), on a $Δ^{*}=P$ et pour toute distribution $T ∈ \D'(\R)$
 		math
 			∀ f ∈ \D(\R), \scalar{P(t)}{f} = \scalar{T}{P(f)}
+	Q: Translation, dilatation et réflexion d’une distribution
+		A: Comme l’action d’un difféomorphisme $Δ$ sur une distribution $T$ est défini par $\scalar{Δ^{*}(T)}{g} = \scalar{T}{\abs{Δ'}g\circ Δ}$, on a
+			math
+				∀ f ∈ \D(\R), \scalar{τ_{y}(T)}{f} = \scalar{T}{τ_{-y}(f)}
+			math
+				∀ f ∈ \D(\R), \scalar{ξ_{a}(T)}{f} = \frac{1}{a}\scalar{T}{ξ_{1/a}(f)}
+			math
+				∀ f ∈ \D(\R), \scalar{P(t)}{f} = \scalar{T}{P(f)}
 
 rem
 	Les distributions ne dépendant pas directement de la variable réelle, l’action des difféomorphismes est obtenue via l’« action réciproque » sur les fonctions test.
@@ -436,10 +456,10 @@ example
 
 ### Produit externe sur $\C^{∞}(\R)$
 
-Le produit d’une fonction localement sommable sur $\R$ et d’une fonction $\Cont^{∞}$ sur $\R$ est toujours localement sommable sur $\R$. Si on envisage d’étendre le prduit externe sur $\Cont^{∞}$ de $\Lloc^{1}(\R)$ à $\D'(\R)$, il est naturel d’exiger que
+Le produit d’une fonction localement sommable sur $\R$ et d’une fonction $\Cont^{∞}$ sur $\R$ est toujours localement sommable sur $\R$. Si on envisage d’étendre le prduit externe sur $\Cont^{∞}$ de $\Lloc^{1}(\R)$ à $\D'(\R)$, il est naturel d’exiger
 math
 	∀ α ∈ \Cont^{∞}(\R), ∀ f ∈ \Lloc^{1}(\R), α[f] = [αf]
-De manière équivalente, pour toute fonction test $g$ :
+ce qui mène, pour toute fonction test $g$, à
 math
 	\begin{align*}
 		\scalar{α[f]}{g} &= \scalar{[αf]}{g} \\
@@ -448,10 +468,11 @@ math
 		&= \scalar{[f]}{α g}
 	\end{align*}
 
-defprop
+defprop Produit externe sur $\Cont^∞$
 	On définit le produit d’une distribution $T ∈ \D'(\R)$ par $α ∈ \Cont^{∞}(\R)$ en posant pour toute fonction test $g$
 	math
 		\scalar{αT}{g} = \scalar{T}{αg}
+	as_flashcard
 
 proof
 	- La fonction $αg$ est une fonction test, donc le produit ainsi construit est bien une forme (clairement linéaire) sur $\D(\R)$.
@@ -484,6 +505,8 @@ rem
 	math
 		αf = 0 ⟹ f=0 \;μ_{L}-\pp \R
 	Cependant, *cette implication est fausse si $f$ est une distribution*. Par exemple, si $α$ s’annule en $a ∈ \R$, alors $α δ_{a} = α(a)δ_{a} = 0$.
+	Q: Que dire si $αT = 0$ avec $T$ une distribution et $α ∈ \Cont^{∞}(\R)$ une fonction telle que $\supp α = \R$ ?
+		A: On ne peut pas conclure que $T$ est nulle. Par exemple, si $T = δ_{a}$ et que $α(a) = 0$.
 
 ### Dérivation
 
@@ -500,10 +523,11 @@ math
 		&= -\scalar{[f]}{g'}
 	\end{align*}
 
-defprop
+defprop Dérivée d’une distribution
 	On définit la dérivée $T' ∈ \D'(\R)$ d’une distribution $T ∈ \D'(\R)$ en posant pour toute fonction test $g$,
 	math
-		\scalar{T'}{g} = - \scalar{et}{g'}
+		\scalar{T'}{g} = - \scalar{T}{g'}
+	as_flashcard
 
 proof
 	La dérivée $g'$ d’une fonction test $g$ est une fonction test, donc $T'$ est une forme (clairement linéaire) sur $\D(\R)$. Soit $(g_{n})_{n ∈ \N}$ une suite de fonctions test convergeant vers la fonction nulle, i.e. telle qu’un compact $K ⊂ \R$ contienne tous les supports des $g_{n}$ et que pour $n ∈ \N$, $\norm{g_{n}^{(p)}}_{∞} \arrowlim{n\to+∞}0$. Alors d’une part, pour tout $n ∈ \N$, $\supp(g_{n}') ⊂ \supp(g_{n}) ⊂ K$ et pour $p ∈ \N$,
@@ -522,12 +546,18 @@ prop
 	~ Pour toute distribution $T$,
 		math
 			\supp(T') ⊂ \supp(T)
+		Q: Lien entre les supports d’une distribution $T$ et de sa dérivée $T'$ A: $\supp(T') ⊂ \supp(T)$
 	~ Si $T$ est une distribution et $α ∈ \Cont^{∞}(\R)$ une fonction,
 		math
-			(αT)' = α^{T} + αT'
+			(αT)' = α' T + αT'
 	~ Si $T$ et $S$ sont deux distributions,
 		math
 			(T+S)' = T' + S'
+	Q: Dérivée de $αT$ et de $T+S$ si $T,S$ sont des distributions et $α$ une fonction $\Cont^{∞}$
+		A: math
+				(αT)' = α' T + αT'
+			math
+				(T+S)' = T' + S'
 
 proof
 	~ Voir premier calcul de la sous-section.
@@ -535,13 +565,14 @@ proof
 	~ Voir TD.
 	~ Évident.
 
-prop
+prop Formule du saut
 	Soit $a$ un réel et soit $f$ une fonction de classe $\C^{1}$ par morceaux sur $\R ∖ \{a\}$ telle que
 	math
 		\lim_{a^{+}} f - \lim_{a^{-}}f = λ ∈ \C
 	Si on note $f'$ la dérivée par morceaux de $f$, on a
 	math
 		[f]' = [f'] + λδ_{a}
+	as_flashcard
 
 proof
 	Soit $f$ une telle fonction, qui est donc localement sommable sur $\R$ (continue par morceaux) et de dérivée localement sommable sur $\R$. Par définition, pour toutue fonction test $g$,
@@ -576,7 +607,7 @@ Or, $h: (x,y) ⟼ f_{1}(x-y)f_{2}(y)g(x) ∈ \L^{1}(\R^{2})$. En effet, en utili
 math
 	\begin{align*}
 		∫_{\R^{2}}\dd x \dd y \abs{h(x,y)} &= ∫_{\R^{2}}\dd x \dd y \abs{f_{1}(x-y)}\abs{f_{2}(y)}\abs{g(x)} \\
-		&⩽ \norm{g}_{∞}∫_{\R^{2}}\dd x \dd y \norm{f_{1}(x-y) f_{2}(y)} \\
+		&⩽ \norm{g}_{∞}∫_{\R^{2}}\dd x \dd y \abs{f_{1}(x-y)}\abs{f_{2}(y)} \\
 		&=\norm{f_{1}}_{1}\norm{f_{2}}_{1} \norm{g}_{∞} < ∞
 	\end{align*}
 la dernière égalité étant permise par Fubini-Tonelli. D’après le théorème de Fubini,
@@ -601,7 +632,8 @@ sont de classe $\Cont^{∞}$ sur $\R$.
 - Si $\supp([f_{1}])$ est compact, alors il existe un compact $K ⊂ \R$ tel que
 	math
 		∀ y ∈ \R ∖ K, \supp([f_{1}]) ∩ \supp(τ_{-y}(g)) = \emptyset
-	et donc $\scalar{[f_{1}]}{τ_{-y}(g)} = 0$. Si de plus, $\supp([f_{2}])$ est compact, alors $t ⟼ \scalar{[f_{2}]}{τ_{-t}(g)}$ est à support compact.
+	et donc $\scalar{[f_{1}]}{τ_{-y}(g)} = 0$.
+- De même, si $\supp([f_{2}])$ est compact, alors $t ⟼ \scalar{[f_{2}]}{τ_{-t}(g)}$ est à support compact.
 Ainsi,
 - Si $\supp([f_{1}])$ est compact, alors
 	math
@@ -610,14 +642,15 @@ Ainsi,
 	math
 		\scalar{[f_{1}]\conv [f_{2}]}{g} = \scalar{[f_{1}]}{t ⟼ \scalar{[f_{2}]}{τ_{-t}(g)}}
 
-defprop
+defprop Produit de convolution de deux distributions
 	On définit le produit de convolution $T\conv S ∈ \D'(\R)$ d’une distribution $T ∈ \D'(\R)$ avec une distrubution *à support compact* $S ∈ \E'(\R)$ en posant pour toute fonction test $g$
 	math
 		\begin{align*}
-			\scalar{T\conf S}{g} &= \scalar{T}{x ⟼ \scalar{S}{y ⟼ g(x+y)}} \\
+			\scalar{T\conv S}{g} &= \scalar{T}{x ⟼ \scalar{S}{y ⟼ g(x+y)}} \\
 			&= \scalar{T}{x ⟼ \scalar{S}{τ_{-x}(g)}}
 		\end{align*}
 	Alors, $\supp(T\conv S) ⊂ \supp(T) + \supp(S)$.
+	as_flashcard
 
 proof Ébauche de preuve
 	On montre :

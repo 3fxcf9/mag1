@@ -102,6 +102,9 @@ Q: Maxwell equations in the Coulomb gauge
 		Since $V_{C}$ satisfies the Poisson equation, if $V_{C} \to 0$ at infinity, we know from electrostatics
 		math
 			V_{C}(\r, t) = \frac{1}{4 π ε_{0}} \int_{\R^{3}}\frac{ρ(\r', t)}{\abs{r-r'}}\dd^{3} r'
+		and by analogy, *in statics* where $\A$ satisfies the Poisson equation,
+		math
+			\A_{C}(\r) = \frac{μ_{0}}{4 π}∫_{\R^{3}}\frac{\j(\r')}{\abs{\r-\r'}}\dd^{3}r'
 
 ## Energy, momentum, angular momentum
 
