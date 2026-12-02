@@ -11,7 +11,7 @@ Q: Transformée de Legendre
 	A: Étant donné $p(x) = ϕ'(x)$ inversible en $x(p) = (ϕ')^{-1}(p)$, on cherche la fonction $ψ(p)$ qui satisfait $x(p) = ψ'(p)$.
 		math
 			\begin{align*}
-				ϕ'(x(p)) = p &⟺ ϕ'(x(p))x'(p) = ≈ '(p) \\
+				ϕ'(x(p)) = p &⟺ ϕ'(x(p))x'(p) = p x'(p) \\
 				&⟺ \dv{}{p}\big(ϕ(x(p))\big) = \dv{}{p}\big(≈ (p)\big) - x(p) \\
 				&⟺ x(p) = \dv{}{p}\big(-ϕ(x(p)) + p x(p)\big)
 			\end{align*}
@@ -52,7 +52,7 @@ Q: Équations de Hamilton
 		Elle découlent de la minimisation d’une action écrite sous la forme
 		math
 			S[q_{α}, p_{α}] = ∫_{t_{1}}^{t_{2}}\dd t \left(∑_{α}p_{α}\dq_{α} - H(q_{α}, p_{α}, t)\right)
-		en considérant un jeu de variables indépendantes étendu $(q_{α}, \dq_{α}π_{α}, \dp_{α})$.
+		en considérant un jeu de variables indépendantes étendu $(q_{α}, \dq_{α}, p_{α}, \dp_{α})$.
 
 ## Dynamique hamiltonienne
 
@@ -89,10 +89,10 @@ Q: Crochet de Poisson de deux observables $A(q_{α}, p_{α}, t)$ et $B(q_{α}, p
 
 Q: Relation de Liebniz sur les commutateurs
 	A: math
-		\{A, BC\} = \{A,B\}C + B\{A,C\}
+			\{A, BC\} = \{A,B\}C + B\{A,C\}
 
-Q: $\{q_{α}, A\}$ A: $\pdv{A}{p_{α}}$
-Q: $\{p_{α}, A\}$ A: $-\pdv{A}{q_{α}}$
+Q: $\{q_{α}, A\}$ A: $\displaystyle\pdv{A}{p_{α}}$
+Q: $\{p_{α}, A\}$ A: $\displaystyle-\pdv{A}{q_{α}}$
 Q: $\{q_{α}, p_{β}\}$ A: $δ_{α, β}$
 
 Q: Équations de Hamilton avec crochets de Poisson
@@ -130,7 +130,7 @@ Q: Équation d’évolution en fonction du Liouvillien
 			e^{-t\Liouv} = ∑_{n=0}^{+∞}\frac{(-t)^{n}}{n!}\Liouv^{n}
 
 Q: Intégrale première
-	A: Observable $K(q_{α}, p_{α}, t)$ telle que $\dot K = 0$ (constante du mouvement). $H$ en est toujours une pouru un système autonome.
+	A: Observable $K(q_{α}, p_{α}, t)$ telle que $\dot K = 0$ (constante du mouvement). $H$ en est toujours une pourvu un système autonome.
 
 Q: Théorème de Poisson
 	A: Si $K_{1}$ et $K_{2}$ sont deux intégrales premières, alors $\{K_{1}, K_{2}\}$ en est également une.
@@ -139,3 +139,96 @@ Q: Système intégrable au sens de Liouville
 	A: Un système à $n$ degrés de liberté est dit intégrable si il possède $n$ intégrales premières en involution, i.e. telles que $\{K_{i}, K_{j}\} = 0$.
 		- Un système à 1 degré de liberté conservatif est toujours intégrable.
 		- Un système à plusieurs degrés de liberté est rarement intégrable.
+
+## Transformations canoniques
+
+### Définition et fonctions génératrices
+
+Q: Transformation canonique
+	A: Changement de variables $(q_{α}, p_{α}) \to (Q_{α}, P_{α})$ préservant la structure canonique des équations de la dynamique, i.e. tel qu’il existe un nouvel hamiltonien $K(Q_{α}, P_{α}, t)$ qui décrit le système selon
+		math
+			\begin{align*}
+				\dot{Q_{α}} = \pdv{K}{P_{α}}\\
+				\dot{P_{α}} = - \pdv{K}{Q_{α}}
+			\end{align*}
+
+Q: Fonction génératrice
+	A: Fonction $F$ découlant de l’invariance de jauge du lagrangien telle que pour la transformation canonique $(q_{α}, p_{α}) \to (Q_{α}, P_{α})$, le nouvel hamiltonien $K$ s’exprime selon
+		math
+			K(Q_{α}, P_{α}, t) = \tilde H(Q_{α}, P_{α}, t) + \pdv{F}{t}
+		avec $\tilde H(Q_{α}, P_{α}, t) = H(q_{β}(Q_{α}, P_{α}, t), p_{β}(Q_{α}, P_{α}, t))$.
+		Elle enjendre la transformation selon son espèce :
+		fig
+			./figures/regles_transformation_fonction_generatrice.png
+
+### Structure symplectique et invariance des crochets de Poisson
+
+Q: Crochet de Poisson en notation matricielle
+	A: Pour deux observables $A$ et $B$,
+		math
+			\{A,B\}_{X} = \left(\pdv{A}{\X}\right)\transp \J \left(\pdv{B}{\X}\right)
+		avec
+		math
+			\pdv{A}{\X} = \mtx{\vdots \\ \pdv{A}{q_{α}} \\ \vdots \\ \\\vdots \\ \pdv{A}{p_{α}} \\ \vdots}
+		et
+		math
+			\J = \mtx{0 & I_{n} \\ -I_{n} & 0}
+
+Q: Équations de Hamilton en notation matricielle
+	A: On a
+		math
+			\dX = J\mtx{\vdots \\ \pdv{H}{q_{α}} \\ \vdots \\ \\\vdots \\ \pdv{H}{p_{α}} \\ \vdots}
+		si bien qu’en notant
+		math
+			\pdv{A}{\X} = \mtx{\vdots \\ \pdv{A}{q_{α}} \\ \vdots \\ \\\vdots \\ \pdv{A}{p_{α}} \\ \vdots}
+		on obtient
+		math
+			\dX = \J \pdv{H}{\X}
+
+Q: Propriétés de la matrice $\J = \mtx{0 & I_{n}\\ -I_{n} & 0}$
+	A:
+		- $\J^{2} = -I$
+		- Antisymétrique et orthogonale: $\J\transp = -\J = \J^{-1}$
+		- $\det \J = 1$
+
+Q: Groupe des matrices symplectiques
+	A: Groupe $\symp(2n)$ des matrices $M$ telles que
+		math
+			M\transp \J M = \J
+		Elles sont de déterminant $1$ et vérifient
+		math
+			M\J M\transp = \J
+
+Q: Transformation symplectique
+	A: Transformation $T \X \to \vec{Y}$ de jacobienne $M = \left(\pdv{Y_{i}}{X_{j}}\right)_{1 ⩽ i,j ⩽ 2n}$ est symplectique.
+		- Une transformation est symplectique si et seulement si elle laisse invariants les crochets de Poisson. En effet,
+		math
+			\pdv{A}{\X} = M\transp \pdv{\tilde{A}}{\vec{Y}}
+		si bien que
+		math
+			\begin{align*}
+				\{A,B\}_{X} &= \left(\pdv{A}{\X}\right)\transp J \left(\pdv{B}{\X}\right)\\
+				&= \left(\pdv{\tilde{A}}{\vec{Y}}\right)\transp M\J M\transp \left(\pdv{\tilde{B}}{\vec{Y}}\right) \\
+				&= \left(\pdv{\tilde{A}}{\vec{Y}}\right)\transp \J \left(\pdv{\tilde{B}}{\vec{Y}}\right) = \{\tilde{A}, \tilde{B}\}_{\vec{Y}}
+			\end{align*}
+		- Une transformation est symplectique si et seulement si elle laisse invariants les crochets fondamentaux.
+		- Une transformation est symplectique si et seulement si elle est canonique.
+
+Q: Comment vérifier qu’une transformation est canonique ?
+	A: On peut
+		- s’assurer qu’elle dérive d’une fonction génératrice
+		- vérifier qu’elle laisse invariants les crochets fondamentaux, i.e.
+			math
+				\begin{gather*}
+					\{Q_{α}, Q_{β}\}_{X} = 0\\
+					\{P_{α}, P_{β}\}_{X} = 0\\
+					\{Q_{α}, P_{β}\}_{X} = δ_{αβ}\\
+				\end{gather*}
+
+Q: Fonction génératrice de la transformation identité
+	A: La fonction génératrice de type 2
+		math
+			F_{2}(q_{α}, P_{α}) = ∑_{α}q_{α}P_{α}
+		génère la transformation
+		math
+			p_{α} \to P_{α} \quad\text{et}\quad Q_{α} \to q_{α}
