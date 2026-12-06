@@ -10,18 +10,32 @@ Q: Désert des Neptune chauds
 
 ## Modèle des sphères polytropiques
 
-Q: Équation d’état polytropique
+Q: Équation d’état polytropique et indice polytropique
 	A: math
 			P(ρ) = K ρ^{γ} = K ρ^{\frac{n+1}{n}}
+		avec $n$ l’indice polytropique. Plus l’indice est faible, plus la matière est considérée comme dure/rigide. En effet, différentier l’équation précédente donne
+		math
+			\frac{δP}{P} = (1 + \frac{1}{n})\frac{δρ}{ρ}
+		Plus $n$ est petit, plus il est difficile de faire varier le volume pour une surpression donnée.
+
 
 Q: Équation de Lane-Emden
 	A:
 		math
 			\frac{1}{ξ^{2}}\dv{}{ξ}\left(ξ^{2} \dv{θ}{ξ}\right) = -θ^{n}
 		avec
-			- $θ = \left(\frac{ρ}{ρ_{c}}\right)^{1/n}$ le rapport sans dimension de la masse volumique avec la masse volumique au centre de l’étoile,
-			- $ξ = \frac{r}{a}$ où $a$ est une constante telle que
-				math
-					\frac{1}{a^{2}} = \frac{4 π G ρ_{c}^{1-1/n}}{(n+1)K}
+		- $θ = \left(\frac{ρ}{ρ_{c}}\right)^{1/n}$ le rapport sans dimension de la masse volumique avec la masse volumique au centre de l’étoile,
+		- $ξ = \frac{r}{a}$ où $a$ est une constante telle que
+			math
+				\frac{1}{a^{2}} = \frac{4 π G ρ_{c}^{1-1/n}}{(n+1)K}
 
 
+Q: Exemples de polytropes et leur indice polytropique
+	A:
+		- $n=0$: polytrope incompressible
+		- $n=5$: halos galactiques
+
+Q: Masse de Chandrasekhar
+	A: Masse maximale que la pression de dégénérescence électronique d'un objet peut supporter sans qu'il y ait d'effondrement gravitationnel.
+		math
+			M = 1.4 M_{\odot}

@@ -24,9 +24,6 @@ table
 	faible | précise | non (ou peu) biaisée
 	forte | imprécise, bruitée | biaisée
 
-- incertitude relative $δx$
-- incertitude absolue $δx/x$
-
 On écrit $X_{m} = x \pm δx$ avec $x$ la valeur mesurée et $δx$ l’incertitude absolue.
 
 ### Chiffres significatifs
@@ -127,7 +124,7 @@ Q: Choix usuels de lois de probabilité, utilisation et écart-types associés
 Q: Incertitude sur $f(x)$ (mesure indirecte)
 	A: math
 		math
-			δ_{y} = \abs{\pdv{f}{x}}δx
+			δy = \abs{\pdv{f}{x}}δx
 		La pente de la tangente peut être vue comme la sensibilité de la variable $y$ au paramètre $x$.
 		Si $f$ dépend des variables $α_{1}, …, α_{n}$ et que les valeurs de ces paramètres ont été obtenues par des mesures uniques, on a
 		math

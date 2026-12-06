@@ -205,7 +205,7 @@ Q: Volumetric charge density and E field for a point charge distribution
 			ρ(\r) = ∑_{k=1}^{N}q_{k}δ(\r - \r_{k})
 		and thus,
 		math
-			\E(\r) = \frac{1}{4 π ε_{0}}\iiint_{\R^{3}}ρ(\r') \frac{\r - \r'}{\norm{\r-\r'}}\dd^{3}\r' = \frac{1}{4 π ε_{0}} ∑_{k=1}^{N}q_{k} \frac{\r-\r'}{\norm{\r - \r_{k}}^{3}}
+			\E(\r) = \frac{1}{4 π ε_{0}}\iiint_{\R^{3}}ρ(\r') \frac{\r - \r'}{\norm{\r-\r'}^{3}}\dd^{3}\r' = \frac{1}{4 π ε_{0}} ∑_{k=1}^{N}q_{k} \frac{\r-\r'}{\norm{\r - \r_{k}}^{3}}
 
 Q: Homogeneity of $δ(x)$
 	A: $δ(x)$ is homogeneous to the inverse of $x$.

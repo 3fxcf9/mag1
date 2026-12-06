@@ -117,5 +117,7 @@ subject meca_quantique
 subject conferences
 subject incertitudes
 	notes
+subject chimie_orga
+	notes
 
 generate_project_flashcards_json
