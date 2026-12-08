@@ -62,11 +62,11 @@ Q: Electric displacement field $\D$ (or electric flux density)
 		math
 			\D = ε_{0}\E + \P
 
-Q: Linear homogeneous isotropic medium + $\D$ field in such a medium
-	A: Linear relation between $\P$ and $\E$ :
+Q: Electric susceptibility + relative permittivity
+	A: The *electric susceptibility* of a linear homogeneous isotropic (LHI) mediums is the proportionality coefficient $χ$ between $\P$ and $\E$ :
 		math
 			\P = ε_{0}χ\E
-		where $χ$ is called *electric susceptibility*. We thus have
+		We thus have
 		math
 			\D = ε_{0}(1+χ)\E = ε_{0}ε_{r}\E = ε\E
 		where $ε_{r}$ is the *relative permittivity* (or dielectric constant) and $ε$ the *absolute permittivity* of the medium.
@@ -111,13 +111,22 @@ Q: Vector potential created by a magnetization field $\M$
 		math
 			\A(\r) = \frac{μ_{0}}{4 π}∫ \frac{\M(\r') ∧ (\r - \r')}{\abs{\r - \r'}^{3}}\dd^{3}\r
 
+Q: Bound currents
+	A: Equivalent-current representation of the magnetization of a material. It produces the same vector potential as its magnetic dipoles.
 
-
-
-Q: $\H$ field
+Q: Magnetic excitation $\H$ field
 	A: Field created by free currents (and time-dependence of $\D$) only :
 		math
 			\H = \frac{\B}{μ_{0}} - \M
+
+Q: Magnetic susceptibility + relative permeability
+	A: The *magnetic susceptibility* of a linear homogeneous isotropic (LHI) medium is the proportionality coefficient $χ_{m}$ between $\M$ and $\B$ :
+		math
+			\M = χ_{m}\H
+		We thus have
+		math
+			\B = μ_{0}(\H + \M) = μ_{0}(1+χ_{m})\H = μ_{0} μ_{r}\H = μ\H
+		where $ε_{r}$ is the *relative permeability* and $μ$ the *absolute permeability* of the medium.
 
 Q: Maxwell equations in media
 	A:
@@ -136,5 +145,3 @@ Q: Maxwell equations in media
 ## Wave propagation in dispersive matter
 
 ## Propagation in an anisotropic medium
-
-

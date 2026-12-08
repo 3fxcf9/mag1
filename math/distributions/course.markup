@@ -643,7 +643,7 @@ Ainsi,
 		\scalar{[f_{1}]\conv [f_{2}]}{g} = \scalar{[f_{1}]}{t ⟼ \scalar{[f_{2}]}{τ_{-t}(g)}}
 
 defprop Produit de convolution de deux distributions
-	On définit le produit de convolution $T\conv S ∈ \D'(\R)$ d’une distribution $T ∈ \D'(\R)$ avec une distrubution *à support compact* $S ∈ \E'(\R)$ en posant pour toute fonction test $g$
+	On définit le produit de convolution $T\conv S ∈ \D'(\R)$ d’une distribution $T ∈ \D'(\R)$ avec une distribution *à support compact* $S ∈ \E'(\R)$ en posant pour toute fonction test $g$
 	math
 		\begin{align*}
 			\scalar{T\conv S}{g} &= \scalar{T}{x ⟼ \scalar{S}{y ⟼ g(x+y)}} \\
@@ -656,3 +656,261 @@ proof Ébauche de preuve
 	On montre :
 	- que la fonction $x ⟼ \scalar{S}{τ_{-x}(g)}$ est une fonction test $\Cont^{∞}$ sur $\R$
 	- que pour $x ∈ \R ∖ K$ avec $K$ compact, $\supp S ∩ \supp \big(τ_{-x}(g)\big)=\emptyset$
+
+def
+	Un couple $(A_{1}, A_{2})$ de sous-ensembles (fermés) de $\R$ est dit _convolutif_ si pour tout compact $K ⊂ \R$, il existe un compact $K' ⊂ \R$ tel que
+	math
+		∀ x_{1} ∈ A_{1}, ∀ x_{2} ∈ A_{2}, \; x_{1}+x_{2} ∈ K ⟹ x_{1},x_{2} ∈ K'
+	Pour $n ∈ \N^{*}$, le $n$-uplet $(A_{1}, …, A_{n})$ de sous-ensembles (fermés) de $\R$ est dit _convolutif_ si pour tout compact $K ⊂ \R$, il existe un compact $K' ∈ \R$ tel que
+	math
+		∀ x_{1} ∈ A_{1}, …, ∀ x_{n} ∈ A_{n}, \; x_{1} + ⋯ + x_{n} ∈ K ⟹ x_{1}, …, x_{n} ∈ K'
+
+example
+	- $(A_{1}, …,  A_{n})$ est convolutif si tous les $A_{i}$ sont compacts (bornés si fermés) sauf éventuellement un.
+	- $(A_{1}, …, A_{n})$ est convolutif si les $A_{i}$ sont tos bornés du même côté.
+	- $(A_{1}, …, A_{n})$ est convolutif s’il existe $m ⩾ n$ et $(A_{1}, …, A_{m})$ convolutif
+	fig Deux coupmes convolutifs. À gauche $A_1$ est borné et à droite, les deux ensembles sont bornés à gauche.
+		./figures/example_uplet_convolutif.svg
+
+defprop
+	Pour toutes distributions $T_{1}$ et $T_{2}$ telles que $(\supp(T_{1}), \supp (T_{2}))$ soit convolutif, on définit la distribution $T_{1} \conv T_{2}$ en posant
+	math
+		∀ f ∈ \D(\R), \scalar{T_{1}\conv T_{2}}{f} = \lim_{n\to+∞} \scalar{(θ_{n} T_{1}) \conv (θ_{n} T_{2})}{f}
+	où $(θ_{n})_{n ∈ \N}$ est une suite de fonctions test, $θ_{k}$ étant constante égale à 1 sur $\cc{-k,k}$.
+
+proof
+	Soient $T_{1}, T_{2}$ et $(θ_{n})_{n ∈ \N}$ de tels objets. Soient $f$ une fonction test et $K$ un compact contenant le support de $f$. Comme $(\supp(T_{1}), \supp(T_{2}))$ est convolutif, il existe un compact $K' ⊂ \R$ tel que
+	math
+		∀ x_{1} ∈ \supp(T_{1}), ∀ x_{2} ∈ \supp(T_{2}), \; x_{1} + x_{2} ∈ K ⟹ x_{1}, x_{2} ∈ K'
+	Clairement, $K' ⊂ [-N,N]$ pour un certain $N ∈ \N^{*}$. Alors, pour $m' ⩾ n ⩾ N$, on a
+	math conv:proof:1
+		\scalar{(θ_{m} T_{1})\conv (θ_{m} T_{2})}{f} - \scalar{(θ_{n} T_{1})\conv (θ_{n}T_{2})}{f} = \scalar{(θ_{m} - θ_{n})T_{1} \conv (θ_{m} T_{2})}{f} + \scalar{(θ_{n}T_{1}) \conv (θ_{m} - θ_{n})T_{2}}{f}
+	Or,
+	math
+		\begin{align*}
+			\supp \big((θ_{m} - θ_{n})T_{1} \conv (θ_{m} T_{2})\big) &⊂ \supp \big((θ_{m} - θ_{n})T_{1}\big) + \supp(T_{2}) \\
+			&⊂ \supp(θ_{m} - θ_{n}) ∩ \supp(T_{1}) + \supp(T_{2})
+		\end{align*}
+	et donc, $x ∈ \supp \big((θ_{m} - θ_{n})T_{1} \conv (θ_{m}, T_{2})\big)$ se décompose en $x = x_{1} + x_{2}$ avec $x_{1} ∈ \supp(T_{1})$ et $x_{2} ∈ \supp(T_{2})$ tels que $x_{1} ∈ \R ∖ \cc{-N,N}$. Ainsi, $x_{1} ∈ \supp(T_{1})$ mais $x_{1} \notin K'$, il s’ensuit que $x_{1} + x_{2} \notin K$ ce qui entraîne $x \notin \supp f$. Finalement, pour tous $m ⩾ n ⩾ N$,
+	math
+		\supp \big((θ_{m} - θ_{n})T_{1} \conv (θ_{m}T_{2})\big)\supp f = \emptyset
+	si bien que
+	math
+		\scalar{(θ_{m} - θ_{n})T_{1} \conv (θ_{m}T_{2})}{f} = 0
+	On suit le même raisonnement avec le second terme du membre de droite de [conv:proof:1], ce qui montre finalement que $\big(\scalar{θ_{m}T_{1} \conv θ_{n}T_{2}}{f}\big)_{n ∈ \N}$ est une suite convergente.
+
+prop
+	Soient $T_{1},T_{2}$ et $T_{3}$ des distributions.
+	~ Si $(\supp T_{1}, \supp T_{2})$ est convolutif, alors
+		math
+			T_{1} \conv T_{2} = T_{2} \conv T_{1}
+	~ Si $(\supp T_{1}, \supp T_{2}, \supp T_{3})$ est convolutif, alors
+		math
+			(T_{1} \conv T_{2})\conv T_{3} = T_{1} \conv (T_{2} \conv T_{3})
+
+proof
+	Admise. On effectue le développement de Taylor de $f$, et en normalisant grace à des fonctions portes ses termes, on trouve une suite $\big((x,y) ⟼ φ_{n}(x) ψ_{n}(y)\big)$ telle que
+	math
+		(x,y) ⟼ φ_{n}(x)ψ_{n}(y) \xrightarrow{\D(\R^{2})}[n\to+∞] φ_{n}(x) ψ_{n}(y)
+
+rem
+	Le second point de la proposition précédente établit une associativité seulement _conditionnelle_ (cf. TD pour des exemples).
+
+prop Proposition de réguularisation
+	Pour toute distribution $T ∈ \D'(\R)$ et toute fonction test $f$, il existe $φ ∈ \Cont^{∞}(\R)$ tel que
+	math
+		T \conv [f] = [φ]
+
+proof
+	Soient $T$ et $f$ de tels objets. Pour toute fonction test $g$, on a par définition ($\supp([f]) = \supp f$ compact)
+	math
+		\begin{align*}
+			\scalar{T\conv [f]}{g} &= \scalar{T}{x ⟼  \scalar{[f]}{y ⟼  g(x+y)}} \\
+			&= \scalar{T}{x ⟼ ∫_{\R}\dd y f(y)g(x+y)} \\
+			&= \scalar{T}{x ⟼ ∫_{\R} \dd t f(t-x)g(t)} \\
+			&= ∫_{\R} \dd t \scalar{T}{x ⟼ f(t-x)}g(t)
+		\end{align*}
+	Justifions la dernière égalité. Il suffit pour cela d’utiliser les mêmes arguments que ceux utilisés dans la proposition-définition du produit de convolution entre une distribution quelconque et une distributions à support compact pour montrer
+	math
+		h: y ⟼ \scalar{T}{x ⟼ ∫_{-∞}^{y}\dd t f(t-x)g(t)} ∈ \Cont^{∞}(\R)
+	et que
+	math
+		∀ t ∈ \R, h'(t) = \scalar{T}{x ⟼  f(t-x)g(t)} = \scalar{T}{x ⟼  f(t-x)}g(t)
+	Il suffit alors d’intégrer cette dernière relation pour obtenir
+	math
+		\begin{align*}
+			∫_{-∞}^{+∞}\dd th'(t) &= h(+∞) - h(-∞) \\
+			&= \scalar{T}{x ⟼ ∫_{\R}\dd tf(t-x)g(t)} \\
+			&=∫_{-∞}+∞
+		\end{align*}\dd t \scalar{T}{x ⟼ f(t-x)g(t)}
+	Il suffit enfin de poser $φ: t ⟼ \scalar{T}{x ⟼ f(t-x)} ⊂ \Cont^{∞}(\R)$ pour obtenir
+	math
+		\scalar{T\conv [f]}{g} = \scalar{[φ]}{g}
+
+prop
+	Si $T$ est une distribution, on a pour tout $p ∈ \N$
+	math
+		δ_{0}^{(p)} \conv T = T \conv δ_{0}^{(p)} = T^{(p)}
+
+proof
+	Soient $T$ une distribution et $p ∈ \N$. Par définition, pour toute fonction test $f$, on a
+	math
+		\begin{align*}
+			\scalar{T\conv δ_{0}^{(p)}}{f} &= \scalar{T}{x ⟼ \scalar{δ_{0}^{(p)}}{y ⟼  f(x+y)}} \\
+			&= (-1)^{p} \scalar{T}{x ⟼  \scalar{δ_{0}}{y ⟼ f^{(p)}(x+y)}} \\
+			&= (-1)^{p} \scalar{T}{x ⟼  f^{(p)}(x)} \\
+			&= \scalar{T^{(p)}}{f}
+		\end{align*}
+
+cor
+	Si $T$ et $S$ sont deux distribuutions telles que $(\supp T, \supp S)$ soit convolutif, on a
+	math
+		(T\conv S)' = T'\conv S = T \conv S'
+
+proof
+	D’après la proposition précédente,
+	math
+		(T\conv S)' = δ_{0}' \conv (T\conv S) = (T\conv S)\conv δ_{0}'
+	Or $\supp(δ_{0}') = \{0\}$, le triplet $(\{0\}, \supp T, \supp S)$ est convolutif, et l’associativité conditionnelle donne
+	math
+		T\conv S' = T\conv (S\conv δ_{0}') = (T\conv S)' = (δ_{0}' \conv T)\conv S = T'\conv S
+
+cor
+	Pour toute distribution $T$,
+	math
+		δ_{0} \conv T = T\conv δ_{0} = T
+
+proof
+	Proposition précédente pour $p = 0$.
+
+rem
+	$δ_{0}$ est l’unité du produit de convolution. C’est une distribution singulière.
+
+def
+	Une distribution $S$ est un _inverse de convolution_ d’une distribtion $T$ si $(\supp T, \supp S)$ est convolutif et si
+	math
+		T\conv S = S\conv T = δ_{0}
+
+rem
+	- Une distribution n’admet pas forcément d’inverse de convolution. Par exemple, les distributions régulières associées aux fonctions test n’en ont pas. Si une distribution $[f]$ avec $f ∈ \D(\R)$ admet un inverse convolutif $T$, alors d’après la proposition de régularisation il existe $φ ∈ \Cont^{∞}(\R)$ tel que $T \conv [f] = [φ] = δ_{0}$ — contradiction.
+	- Si une distribution admet un inverse de convolution, celui-ci n’est pas nécessairement unique. Par exemple, $[θ]$ est un inverse de convolution de $δ_{0}'$ (en effet, $δ_{0}' \conv [θ] = [θ]' = δ_{0}$), or $[x ⟼ λ]$ avec $λ ∈ \C$ vérifie $δ_{0}' \conv [x ⟼ λ] = [x ⟼ λ]' = 0$ si bien que $[x ⟼  θ(x) + λ]$ est un inverse de convolution de $δ_{0}'$.
+
+prop
+	Soient $A$ et $S$ deux distributions à supports compacts, $A$ admettant $U ∈ \D'(\R)$ comme inverse de convolution. Alors, l’équation sur $\D'(\R)$
+	math
+		A\conv T = S
+	~ admet $U \conv S ∈ \D'(\R)$ comme colution,
+	~ admet $U\conv S ∈ \E'(\R)$ comme unique colution dans $\E'(\R)$.
+
+proof
+	~ $(\supp A, \supp U, \supp S)$ est convolutif, si bien que l’associativité conditionnelle donne
+		math
+			A\conv (U\conv S) = (A\conv U)\conv S = δ_{0} \conv S = S
+	~ Supposons $T ∈ \E'(\R)$. Alors $(\supp U, \supp A, \supp T)$ est convolutif si bien que
+		math
+			T = T \conv δ_{0} = T \conv (A \conv U) = (T \conv A)\conv U = S \conv U
+
+### Équations aux dérivées partielles linéaires inhomogènes
+
+Soit $n ∈ \N^{*}$. On appelle opérateur différentiel sur $\R^{n}$ tout polynôme à coefficients dans $\Cont^{∞}(\R)$ de la forme
+math
+	P(\vec{∂}) = ∑_{m_{1}, …, m_{n} ∈ \N} α_{m_{1}, …, m_{n}} ∂_{1}^{m_{1}} ⋯ ∂_{n}^{m_{n}}
+avec $α_{m_{1}, …, m_{n}} ∈ \Cont^{∞}$ et $∂_{i} = \pdv{}{x_{i}}$.
+On dira que $P(\vec{∂})$ est à coefficients constants si les $α_{m_{1}, …, m_{n}}$ sont constants, et dans ce cas,
+math
+	P(\vec{∂}) = ∑_{m_{1}, …, m_{n} ∈ \N} a_{m_{1}, …, m_{n}}∂_{1}^{m_{1}} ⋯ ∂_{n}^{m_{n}}
+avec $a_{m_{1}, …, m_{n}} ∈ \C$.
+
+def
+	Une distribution $E$ est une _solution élémentaire_ de l’opérateur différentiel $P(\vec{∂})$ si
+	math
+		P(\vec{∂})E = δ_{0}
+
+thm Malgrange - Erhenpreis
+	Tout opérateur non-nul à coefficients constants sur $\R^{n}$ ($n ⩾ 1$) admet une solution élémentaire.
+
+proof (cas $n=1$)
+	Soit $p(∂) = ∑_{n=0}^{N}a_{n}∂^{n}$ avec $a_{N} \ne 0$ un opérateur différentiel. D’après une proposition de la sous-section précédente, on a pour toute distribution $T$ :
+	math malgrange:proof:1
+		P(∂)T = A \conv T \quad\text{avec}\quad A = ∑_{n=0}^{N}a_{n}δ^{(n)}
+	Or $P(∂)$ est scindé et on peut écrire
+	math
+		A = a_{N}(δ' - λ_{1} δ)^{\conv m_{1}} \conv (δ' - λ_{2}δ)^{\conv m_{2}} \conv ⋯ \conv (δ' - λ_{r})^{\conv m_{r}}
+	où $\set{λ_{1}, …, λ_{r}}$ est l’ensemble des racines de $P(∂)$, $m_{p}$ désignant la multiplicité de $λ_{p}$ en tant que racine. Or, $\big[x ⟼  θ(x)e^{λx}\big]$ est un inverse de convolution de $δ' - λ δ$ (cf. TD) d’où comme $\supp \big[x ⟼ θ(x)e^{λx}\big] = \R_{+}$ est borné à gauche, on trouve que
+	math
+		E = a_{N}^{-1} \big[x ⟼ θ(x)e^{λ_{1}x}\big]^{\conv m_{1}} \conv ⋯ \conv \big[x ⟼  θ(x) e^{λ_{r}x}\big]^{\conv m_{r}}
+	est un inverse de convolution de $A$, i.e. $A \conv E = δ_{0}$. Finalement, d’après [malgrange:proof:1], on a $P(∂)E = δ_{0}$.
+
+prop
+	Si $P(\vec{∂})$ est un opérateur différentiel admettant une solution élémentaire $E$, alors l’équation
+	math
+		P(\vec{∂})T = S
+	avec $S ∈ \E'(\R^{n})$ admet $T = E \conv S$ comme solution sur $\D'(\R^{n})$.
+
+proof
+	V. résolution des équations de convolution.
+
+example
+	Reprenons l’équation de Poisson $\lapl Φ = -ρ /ε_{0}$. On a
+	math
+		Φ(\vec{x}) = ∫_{\R^{3}}\dd^{3}x' \frac{ρ(\vec{x}')}{4 π ε_{0} \norm{\vec{x} - \vec{x'}}} ⟺ Φ = - \frac{1}{ε_{0}}G \conv ρ
+	où $G: \vec{x} ⟼ - \frac{1}{4 π \norm{\vec{x}}}$ est tel que $\lapl [G] = δ_{\vec{0}}$.
+
+## Convergence dans $\D'(\R)$
+
+### Topologie faible $\conv$
+
+def
+	On munit $\D'(\R)$ de la _topologie faible $\conv$_ dans laquelle une suite $(T_{n})_{n ∈ \N}$ de distributions converge vers $T ∈ \D'(\R)$ si et seulement si
+	math
+		∀ f ∈ \D(\R),\, \lim_{n\to+∞} \scalar{T_{n}}{f} = \scalar{T}{f}
+	On notera dans ce cas
+	math
+		T_{n} \xrightarrow{\D'(\R)}[n\to+∞]T \quad\text{ou}\quad \lim_{n\to+∞}^{\D'(\R)} T_{n} = T
+
+rem
+	Convergence simple
+
+thm
+	Si une suite de distributions $(T_{n})_{n ∈ \N}$ est telle que pour toute fonction test $f$, la suite complexe $\big(\scalar{T_{n}}{f}\big)_{n ∈ \N}$ converge, alors $(T_{n})_{n ∈ \N}$ converge vers une distribution $T ∈ \D'(\R)$ (au sens de la topologie faible $\conv$).
+
+proof
+	On définit $T$ en posant pour toute fonction test
+	math
+		\scalar{T}{f} = \lim_{n\to+∞} \scalar{T_{n}}{f}
+	Alors $T$ est clairement une forme linéaire. Sa continuité est une conséquence du théorème de Banach-Steinhaus.
+
+prop
+	Toutes les opérations définies sur $\D'(\R)$ à la section précédente sont continues sur $\D'(\R)$ pour la topologie faible $\star$.
+
+proof (Cas de la dérivation)
+	Il suffit de montrer que pour toute suite $(T_{n})_{n ∈ \N}$ de distributions convergeant – dans la topologie faible $\star$ – vers $T ∈ \D'(\R)$, la suite $(T_{n}')_{n ∈ \N}$ converge vers la distribution $T'$. Pour toute fonction test $f$ et tout entier $n ∈ \N$, on a par définition
+	math
+		\scalar{T_{n}'}{f} = -\scalar{T_{n}}{f'} \arrowlim{n\to+∞} - \scalar{T}{f'} = \scalar{T'}{f}
+	Ainsi, pour une telle fonction test, $\lim_{n\to+∞} \scalar{T_{n}'}{f} = \scalar{T'}{f}$ si bien que $\lim_{n \to+∞}^{\D'(\R)}T_{n}' = T'$ ce qui prouve la continuité de la dérivation.
+
+prop
+	Si $f$ est une fonction Lebesgue-sommable telle que $∫_{\R}\dd μ_{L}f = 1$, on a
+	math
+		n ξ_{n}(f) \xrightarrow{\D'(\R)}[n\to+∞]δ_{0}
+
+proof
+	Soit $f$ une telle fonction. Pour toute fonction test $f$ et tout entier $n ∈ \N^{*}$, on a par définition
+	math
+		\scalar{ \big[n ξ_{n}(f)\big]}{g} = ∫_{\R}\dd x f(nx)g(x) = ∫_{\R}\dd y f(y)g \left(\frac{y}{n}\right)
+	$\left(y ⟼ f(y)g \left(\frac{y}{n}\right)\right)_{n ∈ \N^{*}}$ est une suite de fonctions mesurables convergeant vers $y ⟼ f(y)g(0)$ et telle que
+	math
+		∀ n ∈ \N^{*}, ∀ y ∈ \R, \abs{f(y)g \left(\frac{y}{x}\right)} ⩽ \abs{f(y)}\underbrace{\norm{g}_{∞}}_{< ∞}
+	avec $\abs{f} ∈ \L^{1}(\R)$. Le théorème de convergence dominée donne alors
+	math
+		\begin{align*}
+			\lim_{n\to+∞} \scalar{ \big[n ξ_{n}(f)\big]}{g} &= \lim_{n\to+∞} ∫_{\R}\dd y f(y)g \left(\frac{y}{x}\right) \\
+			&= g(0) ∫_{\R}\dd μ_{L} f\\
+			&= g(0) \\
+			&= \scalar{δ_{0}}{g}
+		\end{align*}
+
+rem
+	Les approximations de l’unité de $\L^{1}(\R)$ approchent, dans la topologie faible $\star$, la distribution de Dirac $δ_{0}$, unité de $\star$ !
+
+
