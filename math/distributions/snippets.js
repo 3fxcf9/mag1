@@ -7,7 +7,11 @@ const local_macros = {
   "\\L": "\\mathscr{L}",
   "\\Lloc": "\\L_{\\text{loc}}",
   "\\LLloc": "L_{\\text{loc}}",
+  "\\Lloclent": "\\L_{\\text{loc,lentes}}",
+  "\\LLloclent": "L_{\\text{loc,lentes}}",
   "\\esssupp": "\\operatorname{ess\\,supp}",
   "\\conv": "\\star",
   "\\diff": "\\operatorname{Diff}",
+  "\\F": "\\mathscr F",
+  "\\Fi": "\\mathscr{\\hat F}",
 };

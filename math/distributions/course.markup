@@ -716,7 +716,7 @@ proof
 rem
 	Le second point de la proposition précédente établit une associativité seulement _conditionnelle_ (cf. TD pour des exemples).
 
-prop Proposition de réguularisation
+prop Propriété de régularisation
 	Pour toute distribution $T ∈ \D'(\R)$ et toute fonction test $f$, il existe $φ ∈ \Cont^{∞}(\R)$ tel que
 	math
 		T \conv [f] = [φ]
@@ -792,7 +792,7 @@ def
 		T\conv S = S\conv T = δ_{0}
 
 rem
-	- Une distribution n’admet pas forcément d’inverse de convolution. Par exemple, les distributions régulières associées aux fonctions test n’en ont pas. Si une distribution $[f]$ avec $f ∈ \D(\R)$ admet un inverse convolutif $T$, alors d’après la proposition de régularisation il existe $φ ∈ \Cont^{∞}(\R)$ tel que $T \conv [f] = [φ] = δ_{0}$ — contradiction.
+	- Une distribution n’admet pas forcément d’inverse de convolution. Par exemple, les distributions régulières associées aux fonctions test n’en ont pas. Si une distribution $[f]$ avec $f ∈ \D(\R)$ admet un inverse convolutif $T$, alors d’après la propriété de régularisation il existe $φ ∈ \Cont^{∞}(\R)$ tel que $T \conv [f] = [φ] = δ_{0}$ — contradiction.
 	- Si une distribution admet un inverse de convolution, celui-ci n’est pas nécessairement unique. Par exemple, $[θ]$ est un inverse de convolution de $δ_{0}'$ (en effet, $δ_{0}' \conv [θ] = [θ]' = δ_{0}$), or $[x ⟼ λ]$ avec $λ ∈ \C$ vérifie $δ_{0}' \conv [x ⟼ λ] = [x ⟼ λ]' = 0$ si bien que $[x ⟼  θ(x) + λ]$ est un inverse de convolution de $δ_{0}'$.
 
 prop
@@ -892,7 +892,7 @@ proof (Cas de la dérivation)
 prop
 	Si $f$ est une fonction Lebesgue-sommable telle que $∫_{\R}\dd μ_{L}f = 1$, on a
 	math
-		n ξ_{n}(f) \xrightarrow{\D'(\R)}[n\to+∞]δ_{0}
+		n ξ_{n}(f) \xrightarrow[n\to+∞]{\D'(\R)}δ_{0}
 
 proof
 	Soit $f$ une telle fonction. Pour toute fonction test $f$ et tout entier $n ∈ \N^{*}$, on a par définition
@@ -913,4 +913,301 @@ proof
 rem
 	Les approximations de l’unité de $\L^{1}(\R)$ approchent, dans la topologie faible $\star$, la distribution de Dirac $δ_{0}$, unité de $\star$ !
 
+### Théorèmes de densité
+
+thm
+	$i \big(\Cont^{∞}(\R)\big)$ est dense dans $\D'(\R)$.
+
+proof
+	Clairement, $i \big(\Cont^{∞}(\R)\big) ⊂ i \big(\LLloc^{1}(\R)\big) ⊂ \D'(\R)$. Il suffit donc de montrer qu’il est toujours possible de trouver une suite $(f_{n})_{n ∈ \N}$ de fonctions $\Cont^{∞}$ qui converge vers une distribution $T$ quelconque. Considérons pour cela une fonction test $g ∈ \D(\R)$ telle que $∫_{\R}\dd μ_{L}g = 1$. Alors, $(g_{n} = n ξ_{n}(g))_{n ∈ \N^{*}}$ est une approximation de l’unité et d’après la proposition précédente,
+	math
+		[g_{n}] \xrightarrow[n\to+∞]{\D'(\R)} δ_{0}
+	Or, la propriété de régularisation donne pour tout $n ∈ \N^{*}$ l’existence d’une fonction $f_{n} ∈ \Cont^{∞}(\R)$ telle que
+	math
+		T \conv [g_{n}] = [f_{n}]
+	pour une distribution $T$ donnée. Par continuité du produit de convolution, on obtient en passant à la limite $n\to+∞$
+	math
+		\lim_{n\to+∞}^{\D'(\R)} [f_{n}] = \lim_{n\to+∞}^{\D'(\R)} T\conv [g_{n}] = T \conv δ_{0} = T
+
+thm
+	$i \big(\D(\R)\big)$ est dense dans $\D'(\R)$.
+
+proof
+	La preuve consiste à régulariser la distribution $T$ de la preuve précédente :
+	math
+		∀ n ∈ \N^{*}, [f_{n}] = (θ_{n}, T)\star [g_{n}]
+	avec $θ_{n} ∈ \D(\R)$ constante égale à 1 sur $\cc{-n,n}$. On obtient alors
+	math
+		∀ n ∈ \N^{*}, \supp f_{n} ⊂ \supp θ_{n} + \supp g_{n}
+
+rem
+	- Les opérations continues définies sur $\D'(\R)$ sont finalement les prolongements par continuité de leurs homologues fonctionnels.
+	- Stratégie pour colculer l’action d’un opérateur continu sur une distribution $T$ quand la définition s’avère trop compliquée à exploiter :
+		1. Introduire une suite $(f_{n})_{n ∈ \N}$ de fonctions test qui converge vers $T$.
+		2. Calculer l’opérateur sur les $f_{n}$ (normalement plus facile).
+		3. Passer à la limite.
+
+## Distributions tempérées
+
+### L’espace $\S'(\R)$
+
+def Espace des distributions tempérées
+	On appelle *espace des distributions tempérées* le dual topologique $\S'(\R)$ de l’espace de Schwartz $\S(\R)$.
+
+prop
+	L’application
+	math
+		\applic{\S'(\R)}{\D'(\R)}{T}{T_{|\D(\R)}}
+	définit une injection linéaire. Son image est dense dans $\D'(\R)$.
+
+proof
+	- Soit $T ∈ \S'(\R)$. Comme $\D(\R) ⊂ \S(\R)$ (cf. première section) on peut restreindre $T$ en une forme linéaire sur $\D(\R)$. D’autre part (cf. première section), une suite $(f_{n})_{n ∈ \N}$ de fonctions test qui converge au sens de $\D(\R)$ vers la fonction nulle converge également au sens de $\S(\R)$ vers cette fonction, et la continuité de $T_{|\D(\R)}$ sur $\D(\R)$ découle de la continuité de $T$ sur $\S(\R)$. Ainsi, $T_{|\D(\R)} ∈ \D'(\R)$.
+	- $T_{|\D(\R)}$ est clairement linéaire.
+	- Soit enfin $T ∈ \S'(\R)$ telle que $T_{|\D(\R)} = 0$. Comme $\D(\R)$ est dense dans $\S(\R)$ ((Il suffit de multiplier une fonction de Schwartz $f$ par une fonction « plateau » et de faire tendre les bornes de ce plateau vers $\pm ∞$ pour obtenir une suite de fonction test qui converge vers $f$.)), il est possible de trouver, pour une fonction $f ∈ \S(\R)$ quelconque, une suite $(f_{n})_{n ∈ \N}$ de fonctions test convergeant vers $f$. Alors, pour tout $n ∈ \N$,
+		math
+			0 = \scalar{T_{|\D(\R)}}{f_{n}} = \scalar{T}{f_{n}} \arrowlim{n\to+∞} \scalar{et}{f} = 0
+		ce qui montre que $T = 0$.
+
+rem
+	Les éléments de $\S'(\R)$ sont donc bien des distributions de $\D'(\R)$.
+
+prop
+	L’application
+	math
+		\applic{\E'(\R)}{\S'(\R)}{T}{T_{|\S(\R)}}
+	est une injection linéaire.
+
+proof
+	Mêmes arguments que la propriété précédente.
+
+example
+	$δ_{a} ∈ \E'(\R) ⊂ \S'(\R)$ est une distribution tempérée _singulière_ pour $a ∈ \R$.
+
+def Distributions tempérées régulières et singulières
+	- On appellera _distributions tempérées régulières_ les distributions de $i \big(\LLloc^{1}(\R)\big) ∩ \S'(\R)$.
+	- On appellera _distributions tempérées singulières_ les distributions de $\S'(\R) ∖ \Big(i \big(\LLloc^{1}(\R)\big) ∩ \S'(\R)\Big)$.
+
+def
+	On dira qu’une fonction $f ∈ \Lloc^{1}(\R)$ est _à croissance lente_ si il existe $C ∈ \R_{+}$ et $N ∈ \N$ tels que
+	math
+		\abs{f(x)} ⩽ C(1 + x^{2})^{N} \quad μ_{L}-\pp \R
+	On note $\Lloclent^{1}(\R)$ l’espace de ces fonctions et $\LLloclent^{1}(\R)$ l’espace des crasses d’équivalence de cet ensemble pour la relation « $μ_{L}-\pp$ ».
+
+prop
+	L’injection linéaire $i: \LLloc^{1}(\R) \hookrightarrow \D'(\R)$ se restreint en une injection linéaire $i: \LLloclent^{1}(\R)\hookrightarrow \S'(\R)$.
+
+proof
+	Clairement, $\Lloclent^{1}(\R) ⊂ \Lloc^{1}(\R)$ si bien qu’on peut restreindre $i$ à $\LLloclent^{1}(\R)$ en obtenant ainsi une injection linéaire. Il reste alors à montre que $i \big(\LLloclent^{1}(\R)\big) ⊂ \S'(\R)$. Pour ce faire, soit $f ∈ \Lloclent^{1}(\R)$ et soit $g ∈ \S(\R)$. La fonction $fg$ est clairement mesurable et d’autre part, il existe $C ∈ \R_{+}$ et $N ∈ \N$ tels que
+	math
+		\abs{f(x)} ⩽ C(1+x^{2})^{N} \quad μ_{L}-\pp \R
+	si bien que
+	math
+		\begin{align*}
+			∫_{\R}\dd μ_{L} \abs{f}\abs{g} &⩽ C ∫_{\R}\dd x (1+x^{2})^{N} \abs{g(x)} \\
+			& ⩽ C ∫_{\R} \frac{\dd x}{1+x^{2}}(1+x^{2})^{N+1} \abs{g(x)} \\
+			&⩽ C π ∑_{p=0}^{N+1} \binom{N+1}{p}\norm{g}_{2p, 0} < ∞
+		\end{align*}
+	Ainsi, $fg ∈ \L^{1}(\R)$ donc $i(f)$ est une forme linéaire sur $\S(\R)$.
+	Soit $(g_{n})_{n ∈ \N}$ une suite de fonctions de Schwartz convergeant (au sens de $\S(\R)$) vers la fonction nulle. Alors, pour tout $n ∈ \N$,
+	math
+		\begin{align*}
+			\abs{\scalar{i(f)}{g_{n}}} &= \abs{∫_{\R}\dd μ_{e}l}fg_{n} \\
+			&⩽ ∫_{\R}\dd μ_{L} \abs{fg_{n}} \\
+			&= C π ∑_{p=0}^{N+1}\binom{N+1}{p}\norm{g_{n}}_{2p,0} \arrowlim_{n\to+∞}0
+		\end{align*}
+	Finalement, $i(f)$ est continue sur $\S(\R)$ et $i(f) ∈ \S'(\R)$.
+
+rem
+	Cette proposition fournit une condition suffisante mais non nécessaire: il existe des distributoins tempérées régulières hors de $i \big(\LLlonlent^{1}(\R)\big)$, i.e.
+	math
+		i \big(\LLloc^{1}(\R)\big) ∩ \S'(\R)
+
+### Topologie faible $\conv$ de $\S'(\R)$
+
+defprop
+	On munit $\S'(\R)$ de sa topologie – dite _faible $\conv$ – dans laquelle une suite $(T_{n})_{n ∈ \N}$ de distributions tempérées converge vers $T ∈ \S'(\R)$ si et seulement si
+	math
+		∀ f ∈ \S(\R), \lim_{n \to+∞} \scalar{T_{n}}{f} = \scalar{T}{f}
+	On notera dans ce cas
+	math
+		\lim_{n\to+∞}^{\S'(\R)}T_{n} = T \quad\text{ou}\quad T_{n} \xrightarrow[n\to+∞]{S'(\R)}T
+	La topologie faible $\conv$ de $\S'(\R)$ raffine la topologie héritée en tans que sous-espace de $\D'(\R)$, i.e. pour toute suite $(T_{n})_{n ∈ \N}$ de distributions tempérées,
+	math
+		T_{n} \xrightarrow[n\to+∞]{S'(\R)} T ∈ \S'(\R) \;⟹ \; T_{n}_{|\D'(\R)} \xrightarrow[n\to+∞]{\D'(\R)}T_{|\D(\R)}
+
+proof
+	Soient $(T_{n})_{n ∈ \N}$ une suite de distributions tempérées convergeant vers $T ∈ \S'(\R)$ pour la topologie de $\S'(\R)$. Alors, comme $\D(\R) ⊂ \S(\R)$, on a
+	math
+		\Big(∀ f ∈ \S(\R), \scalar{T_{n}}{f} \arrowlim{n\to+∞} \scalar{T}{f}\Big) ⟹ \Big(∀ f ∈ \D(\R), \scalar{T_{n}}{f} \arrowlim{n\to+∞} \scalar{T}{f}\Big)
+
+prop
+	Toutes les opérations continues définies sur $\D'(\R)$ à la section II se restreignent à des opérations continues sur $\S'(\R)$ pourvu de remplacer systématiquement $\Cont^{∞}(\R)$ par $\Cont^{∞}_{\text{lentes}}(\R)$.
+
+proof
+	Il suffit de reprendre les preuves de la section précédente en remarquant que pour $α ∈ \Cont^{∞}_{\text{lentes}}(\R)$, on a
+	math
+		∀ T ∈ \S'(\R), ∀ f ∈ \S(\R), \scalar{αT}{f} = \scalar{T}{αf}
+
+### Analyse de Fourier sur les distributions tempérées
+
+On montre((D’après Hölder.)) que $i \big(L^{1}(\R)\big) ⊂ \S'(\R)$. Comme pour les autros opérations, il est naturel d’imposer
+math
+	∀ f ∈ \L^{1}(\R) \big([f]\big) = \big[\F(f)\big]
+ce qui implique (en utilisant le premier théorème de la section sur le théorème d’inversion de Fourier au chapitre précédent)
+	link ../analyse_fourier/course.html#thm_inversion_fourier premier théorème de la section sur le théorème d’inversion de Fourier au chapitre précédent
+math
+	\begin{align*}
+		\scalar{\F \big([f]\big)}{g} &= \scalar{\big[\F(f)\big]}{g} \\
+		&= ∫_{\R}\dd μ_{L} \F(f)g \\
+		&= ∫_{\R}\dd μ_{L} f \F(g) \\
+		&= \scalar{[f]}{\F(g)}
+	\end{align*}
+
+defprop
+	On définit deux automorphismes linéaires et continus $\F,\Fi: \S' ⟶ \S'(\R)$ en posant, pour une distribution tempérée $T$ et toute fonction de Schwartz $f$,
+	math
+		\begin{align*}
+			\scalar{\F(T)}{f} &= \scalar{T}{\F(f)} \\
+			\scalar{\Fi(T)}{f} &= \scalar{T}{\Fi(f)}
+		\end{align*}
+	Alors, $\F$ et $\Fi$ sont inverses réciproques :
+	math
+		\F\circ \Fi = \Fi \circ \F = \id_{\S'(\R)}
+
+proof
+	- Comme $\F \big(\S(\R)\big) = \S(\R)$, $\F(T)$ définit une forme linéaire. Sa continuité découle de la continuité de $T$ et de $\F$ sur $\S(\R)$. Ainsi, $\F(T) ∈ \S'(\R)$ pour toute distribution tempérée $T$, et les mêmes arguments s’appliquent à $\Fi$.
+	- $\F$ et $\Fi$ sont clairement linéaires.
+	- Soit $(T_{n})_{n ∈ \N}$ une suite de distributions tempérées convergeant vers la fonction nulle pour la topologie de $\S'(\R)$. Alors, pour tout $n ∈ \N$, on a
+		math
+			∀ f ∈ \S(\R), \scalar{\F(T_{n})}{f} = \scalar{T_{n}}{\F(f)} \arrowlim{n\to+∞} 0
+		d’où $\F(T_{n}) \xrightarrow[n\to+∞]{\S'(\R)} 0$, ce qui prouve la continuité de $\F$. Celle de $\Fi$ s’établit de la même manière.
+	- Finalement, si $T$ est une distribution tempérée, on a
+		math
+			∀ f ∈ \S(\R), \scalar{\F\circ \Fi(T)}{f} = \scalar{T}{\Fi \circ \F(f)} = \scalar{T}{f}
+		par le théorème d’inversion de $\S(\R)$. De même, $\Fi\circ \F f \id_{\S'(\R)}$.
+
+example
+	- Soit $a$ un réel. Par définiton, pour toute fonction de Schwartz $f$,
+		math
+			\begin{align*}
+				\scalar{\F(δ_{a})}{f} &= \scalar{δ_{a}}{\F(f)} \\
+				&= \F(f)(a) \\
+				&= ∫_{\R} \frac{\dd x}{\sqrt{2 π}} f(x)e^{-iax} \\
+				&= \scalar{\left[x ⟼  \frac{e^{-iax}}{\sqrt{2 π}}\right]}{f}
+			\end{align*}
+		D’où
+		math
+			\boxed{∀ a ∈ \R, \F(δ_{a}) = \left[x ⟼ \frac{e^{-iax}}{\sqrt{2 π}}\right]}
+		En particulier,
+		math
+			\boxed{\F(δ_{0}) = \left[x ⟼  \frac{1}{\sqrt{2 π}}\right]}
+	- En appliquant $\Fi$ au résultat précédent,
+		math
+			\boxed{∀ a ∈ \R, \Fi \left(\left[x ⟼  \frac{e^{-iax}}{\sqrt{2 π}}\right]\right)} = δ_{a}
+
+prop
+	Soit $T$ une distribution tempérée.
+	~ $∀ f ∈ \L^{1}(\R), \F \big([f]\big) = \big[\F(f)\big]$
+	~ $∀ n ∈ \N, \F \big(T^{(n)}\big) = \big(k ⟼ (ik)^{n}\big)\F(T)$
+	~ $∀ n ∈ \N, \F(T)^{(n)} = \F \big((x ⟼ (-ix)^{n})T\big)$
+	~ Sur $\S'(\R)$, on a
+		math
+			P \circ \F = \Fi = \F \circ P \quad\text{et}\quad \Fi \circ P = \F = P \circ \Fi
+	~ $∀ k_{0} ∈ \R, τ_{k_{0}} \circ \F(T) = \F \big((x →  e^{ik_{0}x})T\big)$
+	~ $∀ x_{0} ∈ \R, \F \big(τ_{x_{0}}(T)\big) = (k ⟼ e^{-ikx_{0}})\F(T)$
+
+proof
+	Le premier point découle du premier calcul de la sous-section. Pour les suivants, se ramener aux résultats de $\S(\R)$ correspondants par « transposition ».
+
+example
+	- div
+		prop
+			math
+				∀ n ∈ \N, \F(δ_{0}^{(n)}) = \left[k ⟼ \frac{(ik)^{n}}{\sqrt{2 π}}\right]
+		proof
+			math
+				\begin{align*}
+					\F(δ_{0}^{(n)}) &= \big(k ⟼ (ik)^{n}\big) \F(δ_{0}) \\
+					&= \big(k ⟼ (ik)^{n}\big) \left[k ⟼ \frac{1}{\sqrt{2 π}}\right] \\
+					&= \left[k ⟼ \frac{(ik)^{n}}{\sqrt{2 π}}\right]
+				\end{align*}
+	- div
+		prop
+			math
+				∀ n ∈ \N, \F \left(\left[x ⟼  \frac{(-ix)^{n}}{\sqrt{2 π}}\right]\right) = δ_{0}^{(n)}
+		proof
+			Appliquer $\Fi$ à la propoition précédente et utiliser $\Fi = \F \circ P$.
+	- div
+		prop
+			math
+				∀ a ∈ \R, \F \left( \left[x ⟼ \frac{e^{iax}}{\sqrt{2 π}}\right]\right) = δ_{a}
+
+prop
+	Scit $T$ une distribution à support compact (donc tempérée). Alors :
+	~ Il existe $f ∈ \Cont_{\text{lente}}^{∞}(\R)$ telle que $\F(T) = [f]$.
+	~ Pour toute distribution tempérée $S$,
+		math
+			\F(T\conv S) = \sqrt{2 π}f \F(S)
+
+proof
+	~ Soit $T$ une distribution à support compact. On a par définition, pour toute fonction de Schwartz $g$,
+		math
+			\begin{align*}
+				\scalar{\F(T)}{g} &= \scalar{T}{\F(g)} \\
+				&= \scalar{T}{k ⟼ ∫_{\R}\frac{\dd x}{\sqrt{2 π}} g(x)e^{-ikx}} \\
+				&= ∫_{\R}\scalar{T}{k ⟼  \frac{e^{-ikx}}{\sqrt{2 π}}}g(x) \\
+				&= \scalar{[f]}{g}
+			\end{align*}
+		avec $f: x ⟼ \scalar{T}{k ⟼ \frac{e^{-ikx}}{\sqrt{2 π}}}$ une fonction $\Cont^{∞}$ à croissance lente (du fait de la continuité de $T$ sur $\S(\R)$).
+	~ - Si $S$ est à support compact, il existe deux fonction $f$ et $g$ $\Cont^{∞}$ à croissance lente telles que
+			math
+				\F(S) = [g] \quad\text{et}\quad \F(T) = [f]
+			De plus, $\supp(T\conv S) ⊂ \supp T + \supp S$ est compact, si bien qu’il existe une fonction $\Cont^{∞}$ et lentement croissante $h$ telle que $\tf(T\conv S) = [h]$. En particulier, pour tout $x ∈ \R$,
+			math
+				\begin{align*}
+					h(x) &= \scalar{T\conv S}{ k ⟼ \frac{e^{-ikx}}{\sqrt{2 π}}} \\
+					&= \scalar{T}{y ⟼ \scalar{S}{k ⟼  \frac{e^{-i(k+y)x}}{\sqrt{2 π}}}} \\
+					&= \scalar{T}{y ⟼  \scalar{S}{k ⟼  \frac{e^{-ikx}}{\sqrt{2 π}}} e^{-iyx}} \\
+					&= \underbrace{\scalar{T}{y ⟼ e^{-iyx}}}_{\sqrt{2 π}f(x)} \underbrace{\scalar{S}{k ⟼  \frac{e^{-ikx}}{\sqrt{2 π}}}}_{g(x)} \\
+					&= \sqrt{2 π} f(x)g(x)
+				\end{align*}
+			Par conséquent,
+			math
+				\underbrace{[h]}_{= \F(T\conv S)} = \sqrt{2 π}[fg] = \sqrt{2 π}f \underbrace{[g]}_{= \F(S)}
+		- Une distribution tempérée quelconque $S$ est limite (dans la topologie de $\S'(\R)$) d’une suite $(S_{n})_{n ∈ \N}$ de distributions à support compact, si bien que
+			math
+				\F(T\conv S_{n}) = \sqrt{2 π} f \F(S_{n})
+			d’où par continuité, en passant à la limite,
+			math
+				\F(T\conv S) = \sqrt{2 π}f \F(S)
+
+prop
+	Soient $T$ une distribution tempérée et $φ$ une fonction de Schwartz. La formule habituelle permet de définir $T \conv [φ] ∈ \S'(\R)$. Alors,
+	math
+		\F(T \conv [φ]) = \sqrt{2 π} \F(φ)\F(T)
+
+proof
+	- Pour toute distribution tempérée $T$, toute fonction de Schwartz $φ$, on a par définition, pour $f ∈ \S(\R)$,
+		math
+			\begin{align*}
+				\scalar{T \conv [φ]}{f} &= \scalar{T}{x ⟼  \scalar{[φ]}{y ⟼ f(x+y)}} \\
+				&= \scalar{T}{x ⟼  ∫_{\R}\dd y φ(-y) f(x-y)} \\
+				&= \scalar{T}{P(φ) \conv f}
+			\end{align*}
+	- Pour toute distribution tempérée $T$, toute fonction de Schwartz $φ$, on a par définition, pour $f ∈ \S(\R)$,
+		math
+			\begin{align*}
+				\scalar{\F \big(T \conv [φ]\big)}{f} &= \scalar{T \conv [φ]}{\F(f)} \\
+				&= \scalar{T}{P(φ)\conv \F(f)} \\
+				&= \scalar{\Fi \circ \F(T)}{P(φ)\conv \F(f)} \\
+				&= \scalar{\F(T)}{\Fi \big(P(φ) \circ \F(f)\big)} \\
+				&= \sqrt{2 π} \scalar{\F(T)}{\underbrace{\Fi \circ P(φ)}_{\F(φ)} f} \\
+				&= \sqrt{2 π} \scalar{\F(φ)\F(T)}{f}
+			\end{align*}
+
+example
+	L’équation de la chaleur a pour solution
+	math
+		n_{t} = n_{0} \conv [K_{t}]
+	dans $\Cont^{∞}(\R_{+}, \S'(\R^{3}))$.
 

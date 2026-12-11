@@ -132,6 +132,7 @@ proof
 	d’où le résultat. La preuve pour $\Fi$ est analogue.
 
 ### Théorème d’inversion de Fourier de $\L^{1}(\R)$
+	id thm_inversion_fourier
 
 thm
 	Soient $f$ et $g$ deux fonctions Lebesgue-sommables sur $\R$. Alors $f\F(g)$ et $\F(f)g$ sont Lebesgue-sommables et
