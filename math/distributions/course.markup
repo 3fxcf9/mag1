@@ -657,22 +657,23 @@ proof Ébauche de preuve
 	- que la fonction $x ⟼ \scalar{S}{τ_{-x}(g)}$ est une fonction test $\Cont^{∞}$ sur $\R$
 	- que pour $x ∈ \R ∖ K$ avec $K$ compact, $\supp S ∩ \supp \big(τ_{-x}(g)\big)=\emptyset$
 
-def
+def Uplet convolutif
 	Un couple $(A_{1}, A_{2})$ de sous-ensembles (fermés) de $\R$ est dit _convolutif_ si pour tout compact $K ⊂ \R$, il existe un compact $K' ⊂ \R$ tel que
 	math
 		∀ x_{1} ∈ A_{1}, ∀ x_{2} ∈ A_{2}, \; x_{1}+x_{2} ∈ K ⟹ x_{1},x_{2} ∈ K'
 	Pour $n ∈ \N^{*}$, le $n$-uplet $(A_{1}, …, A_{n})$ de sous-ensembles (fermés) de $\R$ est dit _convolutif_ si pour tout compact $K ⊂ \R$, il existe un compact $K' ∈ \R$ tel que
 	math
 		∀ x_{1} ∈ A_{1}, …, ∀ x_{n} ∈ A_{n}, \; x_{1} + ⋯ + x_{n} ∈ K ⟹ x_{1}, …, x_{n} ∈ K'
+	as_flashcard
 
 example
 	- $(A_{1}, …,  A_{n})$ est convolutif si tous les $A_{i}$ sont compacts (bornés si fermés) sauf éventuellement un.
-	- $(A_{1}, …, A_{n})$ est convolutif si les $A_{i}$ sont tos bornés du même côté.
+	- $(A_{1}, …, A_{n})$ est convolutif si les $A_{i}$ sont tous bornés du même côté.
 	- $(A_{1}, …, A_{n})$ est convolutif s’il existe $m ⩾ n$ et $(A_{1}, …, A_{m})$ convolutif
-	fig Deux coupmes convolutifs. À gauche $A_1$ est borné et à droite, les deux ensembles sont bornés à gauche.
+	fig Deux couples convolutifs. À gauche $A_1$ est borné et à droite, les deux ensembles sont bornés à gauche.
 		./figures/example_uplet_convolutif.svg
 
-defprop
+defprop Produit de convolution de deux distributions de supports formant un couple convolutif
 	Pour toutes distributions $T_{1}$ et $T_{2}$ telles que $(\supp(T_{1}), \supp (T_{2}))$ soit convolutif, on définit la distribution $T_{1} \conv T_{2}$ en posant
 	math
 		∀ f ∈ \D(\R), \scalar{T_{1}\conv T_{2}}{f} = \lim_{n\to+∞} \scalar{(θ_{n} T_{1}) \conv (θ_{n} T_{2})}{f}
@@ -682,7 +683,7 @@ proof
 	Soient $T_{1}, T_{2}$ et $(θ_{n})_{n ∈ \N}$ de tels objets. Soient $f$ une fonction test et $K$ un compact contenant le support de $f$. Comme $(\supp(T_{1}), \supp(T_{2}))$ est convolutif, il existe un compact $K' ⊂ \R$ tel que
 	math
 		∀ x_{1} ∈ \supp(T_{1}), ∀ x_{2} ∈ \supp(T_{2}), \; x_{1} + x_{2} ∈ K ⟹ x_{1}, x_{2} ∈ K'
-	Clairement, $K' ⊂ [-N,N]$ pour un certain $N ∈ \N^{*}$. Alors, pour $m' ⩾ n ⩾ N$, on a
+	Clairement, $K' ⊂ [-N,N]$ pour un certain $N ∈ \N^{*}$. Alors, pour $m ⩾ n ⩾ N$, on a
 	math conv:proof:1
 		\scalar{(θ_{m} T_{1})\conv (θ_{m} T_{2})}{f} - \scalar{(θ_{n} T_{1})\conv (θ_{n}T_{2})}{f} = \scalar{(θ_{m} - θ_{n})T_{1} \conv (θ_{m} T_{2})}{f} + \scalar{(θ_{n}T_{1}) \conv (θ_{m} - θ_{n})T_{2}}{f}
 	Or,
@@ -693,7 +694,7 @@ proof
 		\end{align*}
 	et donc, $x ∈ \supp \big((θ_{m} - θ_{n})T_{1} \conv (θ_{m}, T_{2})\big)$ se décompose en $x = x_{1} + x_{2}$ avec $x_{1} ∈ \supp(T_{1})$ et $x_{2} ∈ \supp(T_{2})$ tels que $x_{1} ∈ \R ∖ \cc{-N,N}$. Ainsi, $x_{1} ∈ \supp(T_{1})$ mais $x_{1} \notin K'$, il s’ensuit que $x_{1} + x_{2} \notin K$ ce qui entraîne $x \notin \supp f$. Finalement, pour tous $m ⩾ n ⩾ N$,
 	math
-		\supp \big((θ_{m} - θ_{n})T_{1} \conv (θ_{m}T_{2})\big)\supp f = \emptyset
+		\supp \big((θ_{m} - θ_{n})T_{1} \conv (θ_{m}T_{2})\big) ∩ \supp f = \emptyset
 	si bien que
 	math
 		\scalar{(θ_{m} - θ_{n})T_{1} \conv (θ_{m}T_{2})}{f} = 0
@@ -707,11 +708,15 @@ prop
 	~ Si $(\supp T_{1}, \supp T_{2}, \supp T_{3})$ est convolutif, alors
 		math
 			(T_{1} \conv T_{2})\conv T_{3} = T_{1} \conv (T_{2} \conv T_{3})
+	Q: Propriétés du produit de convolution pour les distributions
+		A: Si les supports des distributions concernées forment une famille convolutive, alors  le produit est
+			- commutatif
+			- associatif
 
 proof
 	Admise. On effectue le développement de Taylor de $f$, et en normalisant grace à des fonctions portes ses termes, on trouve une suite $\big((x,y) ⟼ φ_{n}(x) ψ_{n}(y)\big)$ telle que
 	math
-		(x,y) ⟼ φ_{n}(x)ψ_{n}(y) \xrightarrow{\D(\R^{2})}[n\to+∞] φ_{n}(x) ψ_{n}(y)
+		(x,y) ⟼ φ_{n}(x)ψ_{n}(y) \xrightarrow[n\to+∞]{\D(\R^{2})} φ_{n}(x) ψ_{n}(y)
 
 rem
 	Le second point de la proposition précédente établit une associativité seulement _conditionnelle_ (cf. TD pour des exemples).
@@ -720,6 +725,7 @@ prop Propriété de régularisation
 	Pour toute distribution $T ∈ \D'(\R)$ et toute fonction test $f$, il existe $φ ∈ \Cont^{∞}(\R)$ tel que
 	math
 		T \conv [f] = [φ]
+	as_flashcard
 
 proof
 	Soient $T$ et $f$ de tels objets. Pour toute fonction test $g$, on a par définition ($\supp([f]) = \supp f$ compact)
@@ -741,16 +747,17 @@ proof
 		\begin{align*}
 			∫_{-∞}^{+∞}\dd th'(t) &= h(+∞) - h(-∞) \\
 			&= \scalar{T}{x ⟼ ∫_{\R}\dd tf(t-x)g(t)} \\
-			&=∫_{-∞}+∞
-		\end{align*}\dd t \scalar{T}{x ⟼ f(t-x)g(t)}
+			&=∫_{-∞}^{+∞}\dd t \scalar{T}{x ⟼ f(t-x)g(t)}
+		\end{align*}
 	Il suffit enfin de poser $φ: t ⟼ \scalar{T}{x ⟼ f(t-x)} ⊂ \Cont^{∞}(\R)$ pour obtenir
 	math
 		\scalar{T\conv [f]}{g} = \scalar{[φ]}{g}
 
-prop
+prop Produit de convolution avec $δ_0$
 	Si $T$ est une distribution, on a pour tout $p ∈ \N$
 	math
 		δ_{0}^{(p)} \conv T = T \conv δ_{0}^{(p)} = T^{(p)}
+	as_flashcard
 
 proof
 	Soient $T$ une distribution et $p ∈ \N$. Par définition, pour toute fonction test $f$, on a
@@ -790,17 +797,23 @@ def
 	Une distribution $S$ est un _inverse de convolution_ d’une distribtion $T$ si $(\supp T, \supp S)$ est convolutif et si
 	math
 		T\conv S = S\conv T = δ_{0}
+	Q: Inverse de convolution
+		A: Une distribution $S$ est un _inverse de convolution_ d’une distribtion $T$ si $(\supp T, \supp S)$ est convolutif et si
+			math
+				T\conv S = S\conv T = δ_{0}
+			- Une distribution n’admet pas forcément d’inverse de convolution (les distributions régulières associées aux fonctions test n’en ont pas).
+			- Cet inverse n’est pas forcément unique.
 
 rem
 	- Une distribution n’admet pas forcément d’inverse de convolution. Par exemple, les distributions régulières associées aux fonctions test n’en ont pas. Si une distribution $[f]$ avec $f ∈ \D(\R)$ admet un inverse convolutif $T$, alors d’après la propriété de régularisation il existe $φ ∈ \Cont^{∞}(\R)$ tel que $T \conv [f] = [φ] = δ_{0}$ — contradiction.
 	- Si une distribution admet un inverse de convolution, celui-ci n’est pas nécessairement unique. Par exemple, $[θ]$ est un inverse de convolution de $δ_{0}'$ (en effet, $δ_{0}' \conv [θ] = [θ]' = δ_{0}$), or $[x ⟼ λ]$ avec $λ ∈ \C$ vérifie $δ_{0}' \conv [x ⟼ λ] = [x ⟼ λ]' = 0$ si bien que $[x ⟼  θ(x) + λ]$ est un inverse de convolution de $δ_{0}'$.
 
-prop
+prop Solution d’une équation de convolution du premier degré
 	Soient $A$ et $S$ deux distributions à supports compacts, $A$ admettant $U ∈ \D'(\R)$ comme inverse de convolution. Alors, l’équation sur $\D'(\R)$
 	math
 		A\conv T = S
-	~ admet $U \conv S ∈ \D'(\R)$ comme colution,
-	~ admet $U\conv S ∈ \E'(\R)$ comme unique colution dans $\E'(\R)$.
+	~ admet $U \conv S ∈ \D'(\R)$ comme solution,
+	~ admet $U\conv S ∈ \E'(\R)$ comme unique solution dans $\E'(\R)$.
 
 proof
 	~ $(\supp A, \supp U, \supp S)$ est convolutif, si bien que l’associativité conditionnelle donne
@@ -815,33 +828,42 @@ proof
 Soit $n ∈ \N^{*}$. On appelle opérateur différentiel sur $\R^{n}$ tout polynôme à coefficients dans $\Cont^{∞}(\R)$ de la forme
 math
 	P(\vec{∂}) = ∑_{m_{1}, …, m_{n} ∈ \N} α_{m_{1}, …, m_{n}} ∂_{1}^{m_{1}} ⋯ ∂_{n}^{m_{n}}
-avec $α_{m_{1}, …, m_{n}} ∈ \Cont^{∞}$ et $∂_{i} = \pdv{}{x_{i}}$.
+avec $α_{m_{1}, …, m_{n}} ∈ \Cont^{∞}(\R)$ et $∂_{i} = \pdv{}{x_{i}}$.
 On dira que $P(\vec{∂})$ est à coefficients constants si les $α_{m_{1}, …, m_{n}}$ sont constants, et dans ce cas,
 math
 	P(\vec{∂}) = ∑_{m_{1}, …, m_{n} ∈ \N} a_{m_{1}, …, m_{n}}∂_{1}^{m_{1}} ⋯ ∂_{n}^{m_{n}}
 avec $a_{m_{1}, …, m_{n}} ∈ \C$.
 
-def
+Q: Opérateur différentiel sur $\R^{n}$
+	A: Soit $n ∈ \N^{*}$. On appelle opérateur différentiel sur $\R^{n}$ tout polynôme à coefficients dans $\Cont^{∞}(\R)$ de la forme
+		math
+			P(\vec{∂}) = ∑_{m_{1}, …, m_{n} ∈ \N} α_{m_{1}, …, m_{n}} ∂_{1}^{m_{1}} ⋯ ∂_{n}^{m_{n}}
+		avec $α_{m_{1}, …, m_{n}} ∈ \Cont^{∞}(\R)$ et $∂_{i} = \pdv{}{x_{i}}$.
+
+
+def Solution élémentaire d’un opérateur différentiel
 	Une distribution $E$ est une _solution élémentaire_ de l’opérateur différentiel $P(\vec{∂})$ si
 	math
 		P(\vec{∂})E = δ_{0}
+	as_flashcard
 
-thm Malgrange - Erhenpreis
+thm Malgrange–Ehrenpreis
 	Tout opérateur non-nul à coefficients constants sur $\R^{n}$ ($n ⩾ 1$) admet une solution élémentaire.
+	as_flashcard
 
-proof (cas $n=1$)
+proof cas $n=1$
 	Soit $p(∂) = ∑_{n=0}^{N}a_{n}∂^{n}$ avec $a_{N} \ne 0$ un opérateur différentiel. D’après une proposition de la sous-section précédente, on a pour toute distribution $T$ :
 	math malgrange:proof:1
 		P(∂)T = A \conv T \quad\text{avec}\quad A = ∑_{n=0}^{N}a_{n}δ^{(n)}
 	Or $P(∂)$ est scindé et on peut écrire
 	math
-		A = a_{N}(δ' - λ_{1} δ)^{\conv m_{1}} \conv (δ' - λ_{2}δ)^{\conv m_{2}} \conv ⋯ \conv (δ' - λ_{r})^{\conv m_{r}}
+		A = a_{N}(δ' - λ_{1} δ)^{\conv m_{1}} \conv (δ' - λ_{2}δ)^{\conv m_{2}} \conv ⋯ \conv (δ' - λ_{r}δ)^{\conv m_{r}}
 	où $\set{λ_{1}, …, λ_{r}}$ est l’ensemble des racines de $P(∂)$, $m_{p}$ désignant la multiplicité de $λ_{p}$ en tant que racine. Or, $\big[x ⟼  θ(x)e^{λx}\big]$ est un inverse de convolution de $δ' - λ δ$ (cf. TD) d’où comme $\supp \big[x ⟼ θ(x)e^{λx}\big] = \R_{+}$ est borné à gauche, on trouve que
 	math
 		E = a_{N}^{-1} \big[x ⟼ θ(x)e^{λ_{1}x}\big]^{\conv m_{1}} \conv ⋯ \conv \big[x ⟼  θ(x) e^{λ_{r}x}\big]^{\conv m_{r}}
 	est un inverse de convolution de $A$, i.e. $A \conv E = δ_{0}$. Finalement, d’après [malgrange:proof:1], on a $P(∂)E = δ_{0}$.
 
-prop
+prop Solution d’une EDP connaissant une solution élémentaire
 	Si $P(\vec{∂})$ est un opérateur différentiel admettant une solution élémentaire $E$, alors l’équation
 	math
 		P(\vec{∂})T = S
@@ -860,19 +882,23 @@ example
 
 ### Topologie faible $\conv$
 
-def
+def Topologie faible $\conv$
 	On munit $\D'(\R)$ de la _topologie faible $\conv$_ dans laquelle une suite $(T_{n})_{n ∈ \N}$ de distributions converge vers $T ∈ \D'(\R)$ si et seulement si
 	math
 		∀ f ∈ \D(\R),\, \lim_{n\to+∞} \scalar{T_{n}}{f} = \scalar{T}{f}
 	On notera dans ce cas
 	math
-		T_{n} \xrightarrow{\D'(\R)}[n\to+∞]T \quad\text{ou}\quad \lim_{n\to+∞}^{\D'(\R)} T_{n} = T
+		T_{n} \xrightarrow[n\to+∞]{\D'(\R)}T \quad\text{ou}\quad \lim_{n\to+∞}^{\D'(\R)} T_{n} = T
+	as_flashcard
 
 rem
-	Convergence simple
+	Il s’agit d’une convergence simple.
 
 thm
 	Si une suite de distributions $(T_{n})_{n ∈ \N}$ est telle que pour toute fonction test $f$, la suite complexe $\big(\scalar{T_{n}}{f}\big)_{n ∈ \N}$ converge, alors $(T_{n})_{n ∈ \N}$ converge vers une distribution $T ∈ \D'(\R)$ (au sens de la topologie faible $\conv$).
+
+Q: Que dire si la suite complexe $\big(\scalar{T_{n}}{f}\big)_{n ∈ \N}$ converge pour toute fonction test $f$ ?
+	A: Alors la suite de distributions $(T_{n})_{n ∈ \N}$ converge vers une distribution $T ∈ \D'(\R)$ au sens de la topologie faible $\conv$.
 
 proof
 	On définit $T$ en posant pour toute fonction test
@@ -880,24 +906,31 @@ proof
 		\scalar{T}{f} = \lim_{n\to+∞} \scalar{T_{n}}{f}
 	Alors $T$ est clairement une forme linéaire. Sa continuité est une conséquence du théorème de Banach-Steinhaus.
 
-prop
-	Toutes les opérations définies sur $\D'(\R)$ à la section précédente sont continues sur $\D'(\R)$ pour la topologie faible $\star$.
+prop Continuité des opérations sur les distributions
+	Toutes les opérations définies sur $\D'(\R)$ à la section précédente sont continues sur $\D'(\R)$ pour la topologie faible $\conv$.
 
-proof (Cas de la dérivation)
+Q: Continuité des opérations sur les distributions
+	A: Les opérations suivantes définies sur $\D'(\R)$ sont continues sur $\D'(\R)$ pour la topologie faible $\conv$ :
+		- produit externe sur $\Cont^{∞}(\R)$
+		- dérivation,
+		- convolution.
+
+proof Cas de la dérivation
 	Il suffit de montrer que pour toute suite $(T_{n})_{n ∈ \N}$ de distributions convergeant – dans la topologie faible $\star$ – vers $T ∈ \D'(\R)$, la suite $(T_{n}')_{n ∈ \N}$ converge vers la distribution $T'$. Pour toute fonction test $f$ et tout entier $n ∈ \N$, on a par définition
 	math
 		\scalar{T_{n}'}{f} = -\scalar{T_{n}}{f'} \arrowlim{n\to+∞} - \scalar{T}{f'} = \scalar{T'}{f}
 	Ainsi, pour une telle fonction test, $\lim_{n\to+∞} \scalar{T_{n}'}{f} = \scalar{T'}{f}$ si bien que $\lim_{n \to+∞}^{\D'(\R)}T_{n}' = T'$ ce qui prouve la continuité de la dérivation.
 
-prop
+prop Distribution de Dirac comme limite de distributions
 	Si $f$ est une fonction Lebesgue-sommable telle que $∫_{\R}\dd μ_{L}f = 1$, on a
 	math
 		n ξ_{n}(f) \xrightarrow[n\to+∞]{\D'(\R)}δ_{0}
+	as_flashcard
 
 proof
 	Soit $f$ une telle fonction. Pour toute fonction test $f$ et tout entier $n ∈ \N^{*}$, on a par définition
 	math
-		\scalar{ \big[n ξ_{n}(f)\big]}{g} = ∫_{\R}\dd x f(nx)g(x) = ∫_{\R}\dd y f(y)g \left(\frac{y}{n}\right)
+		\scalar{ \big[n ξ_{n}(f)\big]}{g} = ∫_{\R}n\dd x f(nx)g(x) = ∫_{\R}\dd y f(y)g \left(\frac{y}{n}\right)
 	$\left(y ⟼ f(y)g \left(\frac{y}{n}\right)\right)_{n ∈ \N^{*}}$ est une suite de fonctions mesurables convergeant vers $y ⟼ f(y)g(0)$ et telle que
 	math
 		∀ n ∈ \N^{*}, ∀ y ∈ \R, \abs{f(y)g \left(\frac{y}{x}\right)} ⩽ \abs{f(y)}\underbrace{\norm{g}_{∞}}_{< ∞}
@@ -919,7 +952,7 @@ thm
 	$i \big(\Cont^{∞}(\R)\big)$ est dense dans $\D'(\R)$.
 
 proof
-	Clairement, $i \big(\Cont^{∞}(\R)\big) ⊂ i \big(\LLloc^{1}(\R)\big) ⊂ \D'(\R)$. Il suffit donc de montrer qu’il est toujours possible de trouver une suite $(f_{n})_{n ∈ \N}$ de fonctions $\Cont^{∞}$ qui converge vers une distribution $T$ quelconque. Considérons pour cela une fonction test $g ∈ \D(\R)$ telle que $∫_{\R}\dd μ_{L}g = 1$. Alors, $(g_{n} = n ξ_{n}(g))_{n ∈ \N^{*}}$ est une approximation de l’unité et d’après la proposition précédente,
+	Clairement, $i \big(\Cont^{∞}(\R)\big) ⊂ i \big(\LLloc^{1}(\R)\big) ⊂ \D'(\R)$. Il suffit donc de montrer qu’il est toujours possible de trouver une suite $(f_{n})_{n ∈ \N}$ de fonctions $\Cont^{∞}$ dont l’image par $i$ converge vers une distribution $T$ quelconque. Considérons pour cela une fonction test $g ∈ \D(\R)$ telle que $∫_{\R}\dd μ_{L}g = 1$. Alors, $(g_{n} = n ξ_{n}(g))_{n ∈ \N^{*}}$ est une approximation de l’unité et d’après la proposition précédente,
 	math
 		[g_{n}] \xrightarrow[n\to+∞]{\D'(\R)} δ_{0}
 	Or, la propriété de régularisation donne pour tout $n ∈ \N^{*}$ l’existence d’une fonction $f_{n} ∈ \Cont^{∞}(\R)$ telle que
@@ -935,11 +968,14 @@ thm
 proof
 	La preuve consiste à régulariser la distribution $T$ de la preuve précédente :
 	math
-		∀ n ∈ \N^{*}, [f_{n}] = (θ_{n}, T)\star [g_{n}]
+		∀ n ∈ \N^{*}, [f_{n}] = (θ_{n} T)\star [g_{n}]
 	avec $θ_{n} ∈ \D(\R)$ constante égale à 1 sur $\cc{-n,n}$. On obtient alors
 	math
 		∀ n ∈ \N^{*}, \supp f_{n} ⊂ \supp θ_{n} + \supp g_{n}
 
+Q: Théorèmes de densité
+	A: - $i \big(\Cont^{∞}(\R)\big)$ est dense dans $\D'(\R)$.
+		- $i \big(\D(\R)\big)$ est dense dans $\D'(\R)$.
 rem
 	- Les opérations continues définies sur $\D'(\R)$ sont finalement les prolongements par continuité de leurs homologues fonctionnels.
 	- Stratégie pour colculer l’action d’un opérateur continu sur une distribution $T$ quand la définition s’avère trop compliquée à exploiter :
@@ -953,6 +989,7 @@ rem
 
 def Espace des distributions tempérées
 	On appelle *espace des distributions tempérées* le dual topologique $\S'(\R)$ de l’espace de Schwartz $\S(\R)$.
+	as_flashcard
 
 prop
 	L’application
@@ -965,7 +1002,7 @@ proof
 	- $T_{|\D(\R)}$ est clairement linéaire.
 	- Soit enfin $T ∈ \S'(\R)$ telle que $T_{|\D(\R)} = 0$. Comme $\D(\R)$ est dense dans $\S(\R)$ ((Il suffit de multiplier une fonction de Schwartz $f$ par une fonction « plateau » et de faire tendre les bornes de ce plateau vers $\pm ∞$ pour obtenir une suite de fonction test qui converge vers $f$.)), il est possible de trouver, pour une fonction $f ∈ \S(\R)$ quelconque, une suite $(f_{n})_{n ∈ \N}$ de fonctions test convergeant vers $f$. Alors, pour tout $n ∈ \N$,
 		math
-			0 = \scalar{T_{|\D(\R)}}{f_{n}} = \scalar{T}{f_{n}} \arrowlim{n\to+∞} \scalar{et}{f} = 0
+			0 = \scalar{T_{|\D(\R)}}{f_{n}} = \scalar{T}{f_{n}} \arrowlim{n\to+∞} \scalar{T}{f}
 		ce qui montre que $T = 0$.
 
 rem
@@ -986,8 +1023,9 @@ example
 def Distributions tempérées régulières et singulières
 	- On appellera _distributions tempérées régulières_ les distributions de $i \big(\LLloc^{1}(\R)\big) ∩ \S'(\R)$.
 	- On appellera _distributions tempérées singulières_ les distributions de $\S'(\R) ∖ \Big(i \big(\LLloc^{1}(\R)\big) ∩ \S'(\R)\Big)$.
+	as_flashcard
 
-def
+def Fonction localement sommable à croissance lente
 	On dira qu’une fonction $f ∈ \Lloc^{1}(\R)$ est _à croissance lente_ si il existe $C ∈ \R_{+}$ et $N ∈ \N$ tels que
 	math
 		\abs{f(x)} ⩽ C(1 + x^{2})^{N} \quad μ_{L}-\pp \R
@@ -997,7 +1035,7 @@ prop
 	L’injection linéaire $i: \LLloc^{1}(\R) \hookrightarrow \D'(\R)$ se restreint en une injection linéaire $i: \LLloclent^{1}(\R)\hookrightarrow \S'(\R)$.
 
 proof
-	Clairement, $\Lloclent^{1}(\R) ⊂ \Lloc^{1}(\R)$ si bien qu’on peut restreindre $i$ à $\LLloclent^{1}(\R)$ en obtenant ainsi une injection linéaire. Il reste alors à montre que $i \big(\LLloclent^{1}(\R)\big) ⊂ \S'(\R)$. Pour ce faire, soit $f ∈ \Lloclent^{1}(\R)$ et soit $g ∈ \S(\R)$. La fonction $fg$ est clairement mesurable et d’autre part, il existe $C ∈ \R_{+}$ et $N ∈ \N$ tels que
+	Clairement, $\Lloclent^{1}(\R) ⊂ \Lloc^{1}(\R)$ si bien qu’on peut restreindre $i$ à $\LLloclent^{1}(\R)$, obtenant ainsi une injection linéaire. Il reste alors à montre que $i \big(\LLloclent^{1}(\R)\big) ⊂ \S'(\R)$. Pour ce faire, soit $f ∈ \Lloclent^{1}(\R)$ et soit $g ∈ \S(\R)$. La fonction $fg$ est clairement mesurable et d’autre part, il existe $C ∈ \R_{+}$ et $N ∈ \N$ tels que
 	math
 		\abs{f(x)} ⩽ C(1+x^{2})^{N} \quad μ_{L}-\pp \R
 	si bien que
@@ -1011,29 +1049,30 @@ proof
 	Soit $(g_{n})_{n ∈ \N}$ une suite de fonctions de Schwartz convergeant (au sens de $\S(\R)$) vers la fonction nulle. Alors, pour tout $n ∈ \N$,
 	math
 		\begin{align*}
-			\abs{\scalar{i(f)}{g_{n}}} &= \abs{∫_{\R}\dd μ_{e}l}fg_{n} \\
+			\abs{\scalar{i(f)}{g_{n}}} &= \abs{∫_{\R}\dd μ_{L}fg_{n}} \\
 			&⩽ ∫_{\R}\dd μ_{L} \abs{fg_{n}} \\
-			&= C π ∑_{p=0}^{N+1}\binom{N+1}{p}\norm{g_{n}}_{2p,0} \arrowlim_{n\to+∞}0
+			&= C π ∑_{p=0}^{N+1}\binom{N+1}{p}\norm{g_{n}}_{2p,0} \arrowlim{n\to+∞}0
 		\end{align*}
 	Finalement, $i(f)$ est continue sur $\S(\R)$ et $i(f) ∈ \S'(\R)$.
 
 rem
-	Cette proposition fournit une condition suffisante mais non nécessaire: il existe des distributoins tempérées régulières hors de $i \big(\LLlonlent^{1}(\R)\big)$, i.e.
+	Cette proposition fournit une condition suffisante mais non nécessaire: il existe des distributoins tempérées régulières hors de $i \big(\LLloclent^{1}(\R)\big)$, i.e.
 	math
-		i \big(\LLloc^{1}(\R)\big) ∩ \S'(\R)
+		i \big(\LLloclent^{1}(\R)\big) \subsetneq i \big(\LLloc^{1}(\R)\big) ∩ \S'(\R)
 
 ### Topologie faible $\conv$ de $\S'(\R)$
 
-defprop
-	On munit $\S'(\R)$ de sa topologie – dite _faible $\conv$ – dans laquelle une suite $(T_{n})_{n ∈ \N}$ de distributions tempérées converge vers $T ∈ \S'(\R)$ si et seulement si
+defprop Topologie faible $\conv$ de $\S'(\R)'$
+	On munit $\S'(\R)$ de sa topologie – dite _faible $\conv$_ – dans laquelle une suite $(T_{n})_{n ∈ \N}$ de distributions tempérées converge vers $T ∈ \S'(\R)$ si et seulement si
 	math
 		∀ f ∈ \S(\R), \lim_{n \to+∞} \scalar{T_{n}}{f} = \scalar{T}{f}
 	On notera dans ce cas
 	math
 		\lim_{n\to+∞}^{\S'(\R)}T_{n} = T \quad\text{ou}\quad T_{n} \xrightarrow[n\to+∞]{S'(\R)}T
-	La topologie faible $\conv$ de $\S'(\R)$ raffine la topologie héritée en tans que sous-espace de $\D'(\R)$, i.e. pour toute suite $(T_{n})_{n ∈ \N}$ de distributions tempérées,
+	La topologie faible $\conv$ de $\S'(\R)$ raffine la topologie héritée en tant que sous-espace de $\D'(\R)$, i.e. pour toute suite $(T_{n})_{n ∈ \N}$ de distributions tempérées,
 	math
-		T_{n} \xrightarrow[n\to+∞]{S'(\R)} T ∈ \S'(\R) \;⟹ \; T_{n}_{|\D'(\R)} \xrightarrow[n\to+∞]{\D'(\R)}T_{|\D(\R)}
+		T_{n} \xrightarrow[n\to+∞]{S'(\R)} T ∈ \S'(\R) \; ⟹ \; (T_{n})_{|\D'(\R)} \xrightarrow[n\to+∞]{\D'(\R)} T_{|\D(\R)}
+	as_flashcard
 
 proof
 	Soient $(T_{n})_{n ∈ \N}$ une suite de distributions tempérées convergeant vers $T ∈ \S'(\R)$ pour la topologie de $\S'(\R)$. Alors, comme $\D(\R) ⊂ \S(\R)$, on a
@@ -1042,6 +1081,12 @@ proof
 
 prop
 	Toutes les opérations continues définies sur $\D'(\R)$ à la section II se restreignent à des opérations continues sur $\S'(\R)$ pourvu de remplacer systématiquement $\Cont^{∞}(\R)$ par $\Cont^{∞}_{\text{lentes}}(\R)$.
+	Q: Opérations sur $\S'(\R)$
+		A: Les opérations
+			- produit externe
+			- dérivation
+			- convolution
+			définies sr $\D'(\R)$ se restreignent en des opérations continues sur $\S'(\R)$ pourvu de remplacer systématiquement $\Cont^{∞}(\R)$ par $\Cont^{∞}_{\text{lentes}}(\R)$.
 
 proof
 	Il suffit de reprendre les preuves de la section précédente en remarquant que pour $α ∈ \Cont^{∞}_{\text{lentes}}(\R)$, on a
@@ -1050,7 +1095,7 @@ proof
 
 ### Analyse de Fourier sur les distributions tempérées
 
-On montre((D’après Hölder.)) que $i \big(L^{1}(\R)\big) ⊂ \S'(\R)$. Comme pour les autros opérations, il est naturel d’imposer
+On montre((D’après Hölder.)) que $i \big(L^{1}(\R)\big) ⊂ \S'(\R)$. Comme pour les autres opérations, il est naturel d’imposer
 math
 	∀ f ∈ \L^{1}(\R) \big([f]\big) = \big[\F(f)\big]
 ce qui implique (en utilisant le premier théorème de la section sur le théorème d’inversion de Fourier au chapitre précédent)
@@ -1064,7 +1109,7 @@ math
 	\end{align*}
 
 defprop
-	On définit deux automorphismes linéaires et continus $\F,\Fi: \S' ⟶ \S'(\R)$ en posant, pour une distribution tempérée $T$ et toute fonction de Schwartz $f$,
+	On définit deux automorphismes linéaires et continus $\F,\Fi: \S'(\R) ⟶ \S'(\R)$ en posant, pour une distribution tempérée $T$ et toute fonction de Schwartz $f$,
 	math
 		\begin{align*}
 			\scalar{\F(T)}{f} &= \scalar{T}{\F(f)} \\
@@ -1098,23 +1143,47 @@ example
 		D’où
 		math
 			\boxed{∀ a ∈ \R, \F(δ_{a}) = \left[x ⟼ \frac{e^{-iax}}{\sqrt{2 π}}\right]}
+		Q: Transformée de Fourier de $δ_{a}$
+			A: Pour $a ∈ \R$,
+				math
+					\F(δ_{a}) = \left[x ⟼ \frac{e^{-iax}}{\sqrt{2 π}}\right]
 		En particulier,
 		math
 			\boxed{\F(δ_{0}) = \left[x ⟼  \frac{1}{\sqrt{2 π}}\right]}
 	- En appliquant $\Fi$ au résultat précédent,
 		math
-			\boxed{∀ a ∈ \R, \Fi \left(\left[x ⟼  \frac{e^{-iax}}{\sqrt{2 π}}\right]\right)} = δ_{a}
+			\boxed{∀ a ∈ \R, \Fi \left(\left[x ⟼  \frac{e^{-iax}}{\sqrt{2 π}}\right]\right) = δ_{a}}
 
 prop
 	Soit $T$ une distribution tempérée.
 	~ $∀ f ∈ \L^{1}(\R), \F \big([f]\big) = \big[\F(f)\big]$
 	~ $∀ n ∈ \N, \F \big(T^{(n)}\big) = \big(k ⟼ (ik)^{n}\big)\F(T)$
+		Q: $\F \big(T^{(n)}\big)$
+			A: Pour $n ∈ \N$,
+				math
+					\F \big(T^{(n)}\big) = \big(k ⟼ (ik)^{n}\big)\F(T)
 	~ $∀ n ∈ \N, \F(T)^{(n)} = \F \big((x ⟼ (-ix)^{n})T\big)$
+		Q: $\F(T)^{(n)}$
+			A: Pour $n ∈ \N$,
+				math
+					\F(T)^{(n)} = \F \big((x ⟼ (-ix)^{n})T\big)
 	~ Sur $\S'(\R)$, on a
 		math
 			P \circ \F = \Fi = \F \circ P \quad\text{et}\quad \Fi \circ P = \F = P \circ \Fi
+		Q: Résultat de parité sur la transformation de Fourier sur $\S'(\R)$
+			A: Sur $\S'(\R)$, on a
+				math
+					P \circ \F = \Fi = \F \circ P \quad\text{et}\quad \Fi \circ P = \F = P \circ \Fi
 	~ $∀ k_{0} ∈ \R, τ_{k_{0}} \circ \F(T) = \F \big((x →  e^{ik_{0}x})T\big)$
+		Q: $τ_{k_{0}} \circ \F(T)$
+			A: Pour $k_{0} ∈ \R$,
+				math
+					τ_{k_{0}} \circ \F(T) = \F \big((x →  e^{ik_{0}x})T\big)
 	~ $∀ x_{0} ∈ \R, \F \big(τ_{x_{0}}(T)\big) = (k ⟼ e^{-ikx_{0}})\F(T)$
+		Q: $\tf \big(τ_{x_{0}}(T)\big)$
+			A: Pour $x_{0} ∈ \R$,
+				math
+					\F \big(τ_{x_{0}}(T)\big) = (k ⟼ e^{-ikx_{0}})\F(T)
 
 proof
 	Le premier point découle du premier calcul de la sous-section. Pour les suivants, se ramener aux résultats de $\S(\R)$ correspondants par « transposition ».
@@ -1143,11 +1212,12 @@ example
 				∀ a ∈ \R, \F \left( \left[x ⟼ \frac{e^{iax}}{\sqrt{2 π}}\right]\right) = δ_{a}
 
 prop
-	Scit $T$ une distribution à support compact (donc tempérée). Alors :
+	Soit $T$ une distribution à support compact (donc tempérée). Alors :
 	~ Il existe $f ∈ \Cont_{\text{lente}}^{∞}(\R)$ telle que $\F(T) = [f]$.
-	~ Pour toute distribution tempérée $S$,
+	~ Pour toute distribution tempérée $S$, il existe $f ∈ \Cont_{\text{lente}}^{∞}(\R)$ telle que,
 		math
 			\F(T\conv S) = \sqrt{2 π}f \F(S)
+	as_flashcard Transformée de Fourier de distributions à support compact, convolution.
 
 proof
 	~ Soit $T$ une distribution à support compact. On a par définition, pour toute fonction de Schwartz $g$,
@@ -1162,7 +1232,7 @@ proof
 	~ - Si $S$ est à support compact, il existe deux fonction $f$ et $g$ $\Cont^{∞}$ à croissance lente telles que
 			math
 				\F(S) = [g] \quad\text{et}\quad \F(T) = [f]
-			De plus, $\supp(T\conv S) ⊂ \supp T + \supp S$ est compact, si bien qu’il existe une fonction $\Cont^{∞}$ et lentement croissante $h$ telle que $\tf(T\conv S) = [h]$. En particulier, pour tout $x ∈ \R$,
+			De plus, $\supp(T\conv S) ⊂ \supp T + \supp S$ est compact, si bien qu’il existe une fonction $\Cont^{∞}$ et lentement croissante $h$ telle que $\F(T\conv S) = [h]$. En particulier, pour tout $x ∈ \R$,
 			math
 				\begin{align*}
 					h(x) &= \scalar{T\conv S}{ k ⟼ \frac{e^{-ikx}}{\sqrt{2 π}}} \\
@@ -1185,6 +1255,7 @@ prop
 	Soient $T$ une distribution tempérée et $φ$ une fonction de Schwartz. La formule habituelle permet de définir $T \conv [φ] ∈ \S'(\R)$. Alors,
 	math
 		\F(T \conv [φ]) = \sqrt{2 π} \F(φ)\F(T)
+	as_flashcard Transformée de Fourier et convolution pour une distribution tempérée régulière
 
 proof
 	- Pour toute distribution tempérée $T$, toute fonction de Schwartz $φ$, on a par définition, pour $f ∈ \S(\R)$,

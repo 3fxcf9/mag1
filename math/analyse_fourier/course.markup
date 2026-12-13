@@ -366,7 +366,7 @@ proof
 
 Peut-on trouver des multiplicateurs de l’espace de Schwartz (fonctions $\Cont^{∞}$ par multiplication desquelles $\S(\R)$ est stable) ? La réponse est oui et c’est ce que nous allons étudier à présent
 
-def Fonctions lentement croissantes
+def Fonctions $\Cont^{\infty}$ lentement croissantes
 	On dira qu’une fonction $f ∈ \Cont^{∞}(\R)$ est _lentement croissante_ ou _à croissance lente_ si pour tout entier $n ∈ \N$ il existe $c_{n} ∈ \R_{+}$ et $N_{n} ∈ \N$ tels que
 	math
 		∀ x ∈ \R, \abs{f^{(n)}(x)} < c_{n}(1+ \abs{x})^{N_{n}}
